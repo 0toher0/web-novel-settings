@@ -3,306 +3,914 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>보이지 않는 손 설정집</title>
-<meta name="claude:search" content="무협 웹소설 《게으른 소가주, 보이지 않는 손》의 통합 설정집 앱. 확정 결정 기록, 시놉시스, 세계관 규칙(무공 경지·능력·시간·지도·문파), 200년 전 역사와 4대 신물, 인물 사전, 관계도를 장별로 읽고 검색하며, 함께 보는 사람들이 장마다 보완 의견·질문·오류를 남기고 작가가 채택·보류를 표시한다.">
+<title>보이지 않는 손 스토리보드</title>
+<meta name="claude:search" content="무협 웹소설의 스토리보드 앱. 핵심 질문을 가운데 두고 4부의 장면들이 마인드맵처럼 뻗어 나가며, 장면을 추가·수정하면 지도가 바로 다시 그려진다. 등장인물은 소속별로 묶인 3D 렌더풍 장수 초상 카드로 보이고, 카드마다 다른 이미지 생성 앱에서 같은 얼굴을 재현할 외모 프롬프트가 있다. 캐릭터 설정집, 인물 도감, 플롯 보드에 가깝다. 문파 위치와 인물 이동 경로를 회차별로 짚어 보는 무림지도 탭도 있다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3efe6,#141413);--ink:light-dark(#1d1c1a,#ece7dd);--mute:light-dark(#6c675e,#a29c90);
 --card:light-dark(#fffdf8,#1e1d1b);--line:light-dark(#d9d1c1,#3a3833);--seal:light-dark(#c8321e,#e4573f);
---chip:light-dark(#ece5d6,#2a2825);--ok:light-dark(#2f7d4f,#5cb37f);--warn:light-dark(#a8701a,#e0ac4f);--no:light-dark(#8a8378,#8f897e)}
+--hub:light-dark(#1d1c1a,#ece7dd);--hubink:light-dark(#f3efe6,#141413)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--seal);outline-offset:2px}
-a{color:var(--seal)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.top{max-width:1240px;margin:0 auto;padding:10px max(3vw,14px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.brand{font:400 26px/1.1 "Song Myung",serif;margin:0}
-.brand small{display:block;font:500 12px/1.4 "Noto Sans KR",sans-serif;color:var(--mute);margin-top:2px}
-nav{display:flex;gap:2px;margin-left:auto}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent}
+header{display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;padding:20px max(4vw,16px) 0;border-bottom:1px solid var(--line)}
+h1{font:400 clamp(32px,5vw,48px)/1.05 "Song Myung",serif;margin:0 0 14px}
+h1 small{display:block;font:500 14px/1.4 "Noto Sans KR",sans-serif;color:var(--mute);margin-top:6px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent}
 nav a[aria-current]{color:var(--ink);border-color:var(--seal)}
-.search{flex:1 1 220px;max-width:340px}
-input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;font-size:16px;width:100%}
-textarea{min-height:96px;resize:vertical}
-.btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px}
+main{padding:16px max(4vw,16px) 48px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:14px}
+.bar label{font-size:14px;color:var(--mute)}
+select,input,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;font-size:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:500}
 .btn.pri{background:var(--seal);border-color:var(--seal);color:#fff}
-.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
-.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-main{max-width:1240px;margin:0 auto;padding:16px max(3vw,14px) 60px}
-.lay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
-@media (max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}.toc{display:none}.tocsel{display:block!important}}
-.toc{position:sticky;top:88px;max-height:calc(100vh - 100px);overflow:auto;font-size:14px;padding-right:6px}
-.toc .pt{font-weight:700;margin:12px 0 2px;color:var(--ink)}
-.toc a{display:flex;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:7px;text-decoration:none;color:var(--mute);line-height:1.45}
-.toc a.l3{padding-left:16px}
-.toc a[aria-current]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 3px 0 0 var(--seal)}
-.toc .n{flex:none;font-size:11px;background:var(--seal);color:#fff;border-radius:99px;padding:0 6px;height:18px;line-height:18px;align-self:center}
-.tocsel{display:none;margin-bottom:12px}
-.status{font-size:12px;color:var(--mute)}
-article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,32px)}
-article h2{font:400 30px/1.25 "Song Myung",serif;margin:2px 0 4px}
-.crumb{font-size:13px;color:var(--mute)}
-.md h4{font-size:17px;margin:22px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--line)}
-.md p{margin:.55em 0}
-.md ul,.md ol{margin:.4em 0;padding-left:1.3em}
-.md li{margin:.2em 0}
-.md blockquote{margin:.6em 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--mute)}
-.md hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
-.md code{background:var(--chip);border-radius:5px;padding:0 5px;font-size:.92em}
-.md del{color:var(--mute)}
-.tw{overflow-x:auto;margin:.7em 0}
-.md table{border-collapse:collapse;font-size:14px;min-width:100%}
-.md th,.md td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-.md th{background:var(--chip);white-space:nowrap}
-.pz{display:inline-block;font-size:11px;font-weight:700;color:var(--seal);border:1px solid var(--seal);border-radius:99px;padding:0 6px;margin:0 3px;vertical-align:1px;line-height:16px}
-mark{background:light-dark(#ffe28a,#6b5a1a);color:inherit;border-radius:3px}
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
-.pager a{flex:1 1 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px}
-.pager a small{display:block;color:var(--mute)}
-.pager a.nx{text-align:right}
-/* 의견 */
-.notes{margin-top:22px;border-top:2px solid var(--ink);padding-top:14px}
-.notes h3{margin:0 0 4px;font-size:18px}
-.nt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--bg)}
-.nt .hd{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--mute)}
-.nt .hd b{color:var(--ink)}
-.nt .tx{white-space:pre-wrap;margin:6px 0 2px}
-.nt .re{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--seal);background:var(--card);border-radius:0 8px 8px 0;font-size:14px;white-space:pre-wrap}
-.nt .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.k{display:inline-block;font-size:12px;border-radius:99px;padding:0 8px;background:var(--chip);color:var(--ink)}
-.st{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:0 8px;color:#fff}
-.st.채택{background:var(--ok)}.st.보류{background:var(--warn)}.st.반려{background:var(--no)}.st.새{background:var(--seal)}
-.form{display:grid;gap:8px;margin-top:12px}
-.form .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.form .row select{width:auto}
-.msg{font-size:13px;color:var(--mute)}
-.list{display:grid;gap:8px}
-.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
-.res a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card);margin:8px 0}
-.res small{display:block;color:var(--mute);font-size:13px}
-.help{max-width:760px}
-.web #tab-notes,.web .onclaude{display:none}
-.help li{margin:.35em 0}
+.note{font-size:14px;color:var(--mute)}
+#status{font-size:14px;color:var(--mute)}
+/* 마인드맵 */
+#map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px) minmax(0,1fr);gap:28px 40px;align-items:start}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#wires path{fill:none;stroke:var(--line);stroke-width:2}
+.col{display:grid;gap:36px}
+.part{display:flex;gap:28px;align-items:center}
+.L .part{flex-direction:row-reverse}
+.pnode{flex:none;width:150px;padding:12px;border-radius:14px;background:var(--seal);color:#fff;position:relative;z-index:1}
+.pnode b{display:block;font:400 20px/1.15 "Song Myung",serif}
+.pnode span{display:block;font-size:13px;opacity:.9;margin-top:4px}
+.pnode button{margin-top:8px;min-height:36px;width:100%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:8px;font-size:14px}
+.beats{display:grid;gap:8px;flex:1}
+.beat{position:relative;z-index:1;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;transition:opacity .2s}
+.beat:hover{border-color:var(--ink)}
+.beat .ep{font-size:13px;font-weight:700;color:var(--seal)}
+.beat .t{display:block;font-size:14px;line-height:1.45;margin:2px 0 6px}
+.beat .av{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.beat .av svg{width:24px;height:24px;border-radius:50%}
+.chip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:1px}
+.chip.원고{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.확정{border-color:var(--seal);color:var(--seal)}
+.beat.아이디어{border-style:dashed;background:transparent}
+.dim{opacity:.22}
+.hubwrap{display:grid;gap:14px;position:relative;z-index:1}
+.hub{width:100%;max-width:320px;justify-self:center;background:var(--hub);color:var(--hubink);border-radius:50%/42%;aspect-ratio:1.3;display:grid;place-content:center;text-align:center;padding:18px}
+.hub small{font-size:13px;opacity:.8}
+.hub b{font:400 clamp(20px,2.2vw,26px)/1.25 "Song Myung",serif;margin:6px 0}
+.threads{display:grid;gap:8px}
+.thread{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.thread b{display:block;font-size:14px}
+.thread ol{display:flex;flex-wrap:wrap;gap:2px 0;margin:4px 0 0;padding:0;list-style:none}
+.thread li+li::before{content:"→";color:var(--mute);margin:0 4px}
+.ideas{border-top:1px dashed var(--line);padding-top:12px}
+.ideas h3{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.ideas h3 button{min-height:36px;font-size:13px}
+@media(max-width:900px){
+#map{grid-template-columns:minmax(0,1fr)}
+.hubwrap{order:-1}
+.part,.L .part{flex-direction:column;align-items:stretch;gap:12px}
+.pnode{width:auto}
+.beats{padding-left:28px}
+}
+/* 인물 */
+.grp{margin:0 0 32px}
+.grp h2{font:400 26px/1.1 "Song Myung",serif;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.grp h2 i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.grp h2 span{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lead .cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;display:grid;gap:6px;justify-items:center}
+.card:hover{border-color:var(--ink)}
+.card svg{width:100%;max-width:132px;height:auto;aspect-ratio:1;border-radius:6px;box-shadow:0 0 0 1px #b8975a,0 0 0 3px #2a2118,0 8px 18px rgba(0,0,0,.35)}
+.lead .card svg{max-width:200px}
+.card .md{font-size:12px;color:var(--muted,#8a7f72);margin-top:-2px}
+.card b{font-size:17px}
+.card .al{font-size:13px;color:var(--seal)}
+.card .rl{font-size:13px;color:var(--mute);line-height:1.4}
+.dead{filter:grayscale(1)}
+/* 상세·편집 */
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:0;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:20px;display:grid;gap:14px}
+.dlg h2{font:400 30px/1.1 "Song Myung",serif;margin:0}
+.dhead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dhead svg{width:180px;height:180px;border-radius:8px;flex:none;box-shadow:0 0 0 1px #b8975a,0 0 0 3px #2a2118,0 10px 24px rgba(0,0,0,.4)}
+.kv{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.box h3{font-size:14px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.box p{margin:0;font-size:15px}
+.box.prop{border-style:dashed}
+pre{white-space:pre-wrap;font:14px/1.6 ui-monospace,Consolas,monospace;margin:0;overflow-wrap:anywhere}
+.copy{min-height:36px;font-size:13px;padding:0 12px}
+.x{position:sticky;top:0;float:right;margin:8px 8px 0 0;min-height:44px;min-width:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.picks{display:grid;gap:8px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px}
+.picks .pg{font-size:13px;color:var(--mute)}
+.picks .row{display:flex;flex-wrap:wrap;gap:6px}
+.pick{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:2px 10px 2px 3px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.pick svg{width:28px;height:28px;border-radius:50%}
+.pick[aria-pressed=true]{border-color:var(--seal);box-shadow:inset 0 0 0 1px var(--seal)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.acts .del{margin-right:auto;color:var(--seal)}
+.empty{padding:32px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--mute)}
+/* 설정집 */
+.lnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.lnav a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-size:14px}
+.lsec{margin:0 0 40px;scroll-margin-top:64px}
+.lsec>h2{font:400 28px/1.15 "Song Myung",serif;margin:0 0 6px}
+.lsec>.note{margin:0 0 14px}
+.lsec h3{font-size:17px;margin:18px 0 8px}
+.atl-map .msl{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:8 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.atl-map .msp{pointer-events:none}.atl-map .msp circle{fill:var(--ink);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.atl-map .msp text{fill:var(--bg);font:700 calc(11px*var(--s,1)) sans-serif;text-anchor:middle}
+.atl-map .msd{pointer-events:none;font:700 calc(14px*var(--s,1)) "Noto Sans KR";fill:var(--ink);paint-order:stroke;stroke:light-dark(#efe6d2,#24221e);stroke-width:calc(5px*var(--s,1));text-anchor:middle}
+.atl-map.measuring svg{cursor:crosshair}
+#atl-ms[aria-pressed=true]{background:var(--seal);border-color:var(--seal);color:#fff}
+.ms-t{width:100%;font-size:14px;margin-top:8px}.ms-t td,.ms-t th{padding:5px 6px;vertical-align:top}.ms-t td:nth-child(2){white-space:nowrap;color:var(--mute)}.ms-t td:last-child{white-space:nowrap}
+.pz{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:99px;border:1px dashed var(--seal);color:var(--seal);margin-right:4px;vertical-align:1px;white-space:nowrap}
+.isp{border-style:dashed}
+.kvs{display:grid;gap:8px}
+.kvs>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.kvs b{color:var(--mute);font-weight:500}
+@media(max-width:600px){.kvs>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:700;color:var(--mute);font-size:13px;background:var(--bg)}
+.tscroll{overflow-x:auto}
+.relics{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.relic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}
+.relic h3{margin:0;font:400 24px/1.1 "Song Myung",serif;display:flex;gap:8px;align-items:baseline}
+.relic h3 small{font:400 14px "Song Myung",serif;color:var(--mute)}
+.relic dl{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 8px;margin:0;font-size:14px}
+.relic dt{color:var(--mute)}.relic dd{margin:0}
+.relic .now{border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+.relic .now b{color:var(--seal)}
+.trail{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:6px;font-size:14px}
+.trail li{position:relative}
+.trail li::before{content:"";position:absolute;left:-19px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--seal)}
+.trail .w{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.facs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fac{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.fac h4{margin:0;font:400 22px/1.1 "Song Myung",serif}
+.fac .meta{font-size:13px;color:var(--mute);display:grid;gap:2px}
+.fac ul{margin:4px 0 0;padding-left:18px;font-size:14px;display:grid;gap:3px}
+.fac .who{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.fac .who button{border:0;background:none;padding:0;border-radius:6px}
+.fac .who svg{width:34px;height:34px;border-radius:6px}
+.fac.tbd{opacity:.7;border-style:dashed}
+.fac.isp{border-style:dashed}
+.arts{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;display:grid;gap:5px;font-size:13px}
+.arts>b{font-size:13px;color:var(--seal)}
+.arts>div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:2px 8px;align-items:start}
+.arts .lb{color:var(--mute)}
+.arts .aw{display:block}
+.rel-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#rel{display:block;width:100%;min-width:760px;height:auto}
+#rel .e path{fill:none;stroke-width:2;transition:opacity .15s}
+#rel .e text{font-size:11px;paint-order:stroke;stroke:var(--card);stroke-width:4px;fill:var(--ink)}
+#rel .n{cursor:pointer}
+#rel .n text{font-size:12px;font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+#rel.focus .e:not(.on),#rel.focus .n:not(.on){opacity:.12}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.legend button i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.legend button[aria-pressed=false]{opacity:.4}
+@media(prefers-reduced-motion:reduce){.beat{transition:none}}
+.beat .more{display:block;font-size:12px;color:var(--mute);margin:-2px 0 6px}
+.beat .more b{color:var(--seal);font-weight:700}
+.scene .sum{font-size:16px;line-height:1.6;margin:0;padding:10px 12px;border-left:3px solid var(--seal);background:var(--card);border-radius:0 10px 10px 0}
+.scene .prose p{font-size:15px;line-height:1.85;margin:0 0 10px}
+.scene .prose p:last-child{margin:0}
+.scene ul.pts{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px;line-height:1.6}
+.recs{display:grid;gap:8px}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:var(--card);cursor:pointer}
+.rec input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--seal)}
+.rec b{font-size:15px}
+.rec span{grid-column:2;font-size:14px;line-height:1.65;color:var(--mute)}
+.rec.ok{border-style:solid;border-color:var(--seal)}
+.rec.ok b::after{content:"채택";font-size:11px;font-weight:700;color:#fff;background:var(--seal);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.rec.busy{opacity:.6}
+/* 무림지도 */
+.atl{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:16px;align-items:start}
+@media (max-width:900px){.atl{grid-template-columns:minmax(0,1fr)}}
+.atl-map{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto}
+.atl-map svg{display:block;width:100%;min-width:720px;height:auto}
+.atl-map .land{fill:light-dark(#efe6d2,#24221e)}
+.atl-map .sea{fill:light-dark(#d5e0e2,#1a2326)}
+.atl-map .coast{fill:none;stroke:light-dark(#9fb3b6,#3e5257);stroke-width:1.5}
+.atl-map .riv{fill:none;stroke:light-dark(#8fb2c4,#3f6577);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.atl-map .rivn{fill:light-dark(#5b8aa0,#7fa9bb);font:500 calc(12px*var(--s,1)) "Noto Sans KR";font-style:italic}
+.atl-map .reg{fill:light-dark(#b9ad95,#5a554b);font:400 calc(26px*var(--s,1)) "Song Myung",serif;letter-spacing:.2em}
+.atl-map .mtn{fill:light-dark(#a39377,#6d6556);font:500 calc(11px*var(--s,1)) "Noto Sans KR"}
+.atl-map .edge{fill:var(--mute);font:500 calc(13px*var(--s,1)) "Noto Sans KR"}
+.atl-map .pl{cursor:pointer}
+.atl-map .pl text{font:700 calc(13px*var(--s,1)) "Noto Sans KR";fill:var(--ink);paint-order:stroke;stroke:light-dark(#efe6d2,#24221e);stroke-width:calc(4px*var(--s,1));stroke-linejoin:round}
+.atl-map .pl text.pz{font-weight:500;fill:var(--mute)}
+.atl-map .pl.dim{opacity:.28}
+.atl-map .pl.on .mk{stroke:var(--seal);stroke-width:3}
+.atl-map .rt{fill:none;stroke:var(--seal);stroke-width:3;stroke-linecap:round}
+.atl-map .rt.old{stroke-dasharray:7 6;opacity:.6}
+.atl-map .badge text{fill:#fff;font:700 calc(11px*var(--s,1)) "Noto Sans KR";text-anchor:middle}
+.atl-map .badge.hi text{fill:var(--bg)}
+.atl-map .riv,.atl-map .coast,.atl-map .rt,.atl-map .mk{vector-effect:non-scaling-stroke}
+.atl-side{display:grid;gap:12px}
+.atl-side .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.atl-side h3{margin:0 0 8px;font-size:16px}
+.atl-side ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.stop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stop .no{grid-row:span 2;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--seal);color:#fff;font-size:12px;font-weight:700}
+.stop.old{opacity:.7;border-style:dashed}.stop.old .no{background:var(--mute)}
+.stop[aria-pressed=true]{border-color:var(--seal);box-shadow:0 0 0 1px var(--seal)}
+.stop small{color:var(--mute)}
+.rts{display:flex;flex-wrap:wrap;gap:6px}
+.rts .pick[aria-pressed=true]{border-color:var(--seal);box-shadow:0 0 0 1px var(--seal)}
+.rts .ico{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700}
+.eprow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.eprow input[type=range]{flex:1 1 220px;min-height:0;padding:0;accent-color:var(--seal)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend svg{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
+.pz{display:inline-block;font-size:11px;font-weight:700;color:var(--seal);border:1px solid var(--seal);border-radius:99px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.web .onclaude{display:none}
+.webonly{display:none!important}.web .webonly{display:inline-flex!important}
 </style>
 </head>
 <body>
-<header><div class="top">
-  <h1 class="brand">보이지 않는 손 설정집 <small id="sub">게으른 소가주, 보이지 않는 손 · 통합 설정집</small></h1>
-  <input class="search" id="q" type="search" placeholder="설정집 검색 (예: 만천화우, 당명륜)" aria-label="설정집 검색">
+<header>
+  <h1>보이지 않는 손 <small>게으른 소가주, 보이지 않는 손 · 스토리보드와 인물 도감</small></h1>
   <nav aria-label="보기">
-    <a href="#read" id="tab-read">설정집</a>
-    <a href="#notes" id="tab-notes">의견 모아보기</a>
-    <a href="#help" id="tab-help">사용법</a>
+    <a href="#story" id="tab-story">스토리보드</a>
+    <a href="#cast" id="tab-cast">인물</a>
+    <a href="#lore" id="tab-lore">설정집</a>
+    <a href="#atlas" id="tab-atlas">무림지도</a>
+    <a href="settings.html" class="webonly">설정집 전문</a>
   </nav>
-</div></header>
-<main id="main"></main>
-<script src="data.js"></script>
+</header>
+<main>
+  <section id="v-story">
+    <div class="bar">
+      <label for="who">인물로 보기</label>
+      <select id="who"><option value="">모든 장면</option></select>
+      <span id="status">저장소에 연결하는 중…</span>
+    </div>
+    <div id="map"><svg id="wires" aria-hidden="true"></svg></div>
+    <p class="note onclaude">장면 카드를 누르면 고칠 수 있고, 부(部) 칸의 ‘장면 추가’로 새 장면을 넣으면 지도가 바로 다시 그려집니다. 실선 카드는 시놉시스, 점선 카드는 아직 반영하지 않은 아이디어입니다.</p>
+  </section>
+  <section id="v-cast" hidden>
+    <div class="bar">
+      <button class="btn" id="copyall" type="button">전체 인물 프롬프트 복사</button>
+      <span class="note">얼굴은 외모 설정으로 그린 3D 렌더풍 장수 초상입니다. 카드를 누르면 다른 앱에서 같은 인물을 그릴 프롬프트가 나옵니다.</span>
+    </div>
+    <div id="cast"></div>
+  </section>
+  <section id="v-lore" hidden><div id="lore"></div></section>
+  <section id="v-atlas" hidden>
+    <div class="bar eprow">
+      <label for="atl-ep">회차로 보기</label>
+      <input type="range" id="atl-ep" min="0" max="36" value="0" aria-describedby="atl-epv">
+      <b id="atl-epv">끔</b>
+      <button type="button" class="btn" id="atl-ms" aria-pressed="false">거리 재기</button>
+      <label><input type="checkbox" id="atl-old"> 2부 이후 옛 구상 경로도 보기</label>
+      <label><input type="checkbox" id="atl-zoom" checked> 경로를 고르면 그 구간 확대</label>
+    </div>
+    <div class="atl"><div class="atl-map" id="atl-map"></div><div class="atl-side" id="atl-side"></div></div>
+    <p class="note">인물이나 물건을 누르면 스토리보드 순서대로 이동 경로가 번호와 함께 그려지고, 번호를 누르면 그 장면을 엽니다. 지명을 누르면 그곳을 지나간 인물과 회차가 나옵니다. <span class="pz">제안</span> 표시는 작가가 아직 정하지 않은 Claude 제안 위치입니다.</p>
+  </section>
+</main>
+
+<dialog id="dlg"><button class="x" type="button" aria-label="닫기" id="dx">×</button><div id="dbody"></div></dialog>
+
+<script src="characters.js"></script>
+<script src="story.js"></script>
+<script src="lore.js"></script>
+<script src="atlas.js"></script>
+<script src="beats.static.js"></script>
 <script>
-"use strict";
 {
-const D = window.SETTINGS, SECS = D.secs, BY = Object.fromEntries(SECS.map(s => [s.key, s]));
-const PART = Object.fromEntries(D.parts.map(p => [p.key, p.t]));
-const KINDS = ["보완 제안", "질문", "오류·모순", "아이디어"], STS = ["채택", "보류", "반려"];
+const C = window.CHARS || [], G = window.GROUPS || [], S = window.STORY, ST = window.STYLE;
+const byId = Object.fromEntries(C.map(c => [c.id, c]));
+const gcol = Object.fromEntries(G.map(g => [g.id, g.c]));
+const esc = v => String(v ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const $ = s => document.querySelector(s);
-const ONCLAUDE = !!(window.claude && window.claude.use); // claude.ai에서 열 때만 의견 기능
-if (!ONCLAUDE) document.documentElement.classList.add("web");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-let notes = [], db = null, user = null, me = "", owner = false, canWrite = null, names = {}, connected = "연결 중…";
-let view = { tab: "read", key: SECS[1] ? SECS[1].key : SECS[0].key, q: "", nf: "all" };
 
-/* ── 마크다운 */
-function inl(s) {
-  let h = esc(s);
-  h = h.replace(/`([^`]+)`/g, "<code>$1</code>");
-  h = h.replace(/\*\*\[제안\]\*\*/g, '<span class="pz">제안</span>').replace(/\[제안\]/g, '<span class="pz">제안</span>');
-  h = h.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/~~(.+?)~~/g, "<del>$1</del>");
-  h = h.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  h = h.replace(/(^|[\s(])(https:\/\/[^\s)<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
-  return h;
-}
-function md(src) {
-  const L = String(src || "").split("\n"); let o = "", i = 0;
-  const cells = r => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
-  while (i < L.length) {
-    const l = L[i], t = l.trim();
-    if (!t) { i++; continue; }
-    if (/^#{4,}\s/.test(t)) { o += `<h4>${inl(t.replace(/^#+\s*/, ""))}</h4>`; i++; continue; }
-    if (/^-{3,}$/.test(t)) { o += "<hr>"; i++; continue; }
-    if (t.startsWith("|")) {
-      const rows = []; while (i < L.length && L[i].trim().startsWith("|")) rows.push(L[i++]);
-      const body = rows.filter(r => !cells(r).every(c => /^:?-{2,}:?$/.test(c)));
-      const hd = rows.length > 1 && cells(rows[1]).every(c => /^:?-{2,}:?$/.test(c));
-      o += `<div class="tw"><table>${body.map((r, j) => `<tr>${cells(r).map(c => hd && j === 0 ? `<th>${inl(c)}</th>` : `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
-      continue;
-    }
-    if (/^>\s?/.test(t)) { const b = []; while (i < L.length && /^>\s?/.test(L[i].trim())) b.push(L[i++].trim().replace(/^>\s?/, "")); o += `<blockquote>${b.map(inl).join("<br>")}</blockquote>`; continue; }
-    if (/^([-*]|\d+\.)\s/.test(t)) {
-      // 들여쓰기 목록을 중첩으로
-      const items = []; while (i < L.length && /^\s*([-*]|\d+\.)\s/.test(L[i])) { const m = L[i].match(/^(\s*)([-*]|\d+\.)\s(.*)$/); items.push([m[1].length, /\d/.test(m[2]), m[3]]); i++; while (i < L.length && L[i].trim() && !/^\s*([-*]|\d+\.)\s/.test(L[i]) && /^\s{2,}/.test(L[i])) { items[items.length - 1][2] += " " + L[i].trim(); i++; } }
-      let html = "", stack = [];
-      for (const [ind, ol, tx] of items) {
-        while (stack.length && ind < stack[stack.length - 1][0]) html += `</li></${stack.pop()[1]}>`;
-        if (!stack.length || ind > stack[stack.length - 1][0]) { const tag = ol ? "ol" : "ul"; html += `<${tag}><li>`; stack.push([ind, tag]); }
-        else html += "</li><li>";
-        html += inl(tx);
-      }
-      while (stack.length) html += `</li></${stack.pop()[1]}>`;
-      o += html; continue;
-    }
-    const p = []; while (i < L.length && L[i].trim() && !/^(#{4,}\s|\||>|([-*]|\d+\.)\s|-{3,}$)/.test(L[i].trim())) p.push(L[i++].trim());
-    o += `<p>${p.map(inl).join("<br>")}</p>`;
+/* ── 얼굴: 설정 필드(f)로 그리는 3D 렌더풍 초상 (역사 전략게임 장수 초상 느낌) */
+let uid = 0;
+const hex2 = h => { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(x => x + x).join(""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const mix = (a, b, t) => { const A = hex2(a), B = hex2(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+function face(c) {
+  const f = c.f || {}, gc = gcol[c.g] || "#888", id = "f" + (++uid);
+  let W = {round:23, square:22, long:19, oval:20}[f.sh] || 20;
+  if (f.fat) W += 3; if (f.big) W += 1;
+  const C2 = f.sh === "long" ? 76 : f.sh === "round" ? 71 : 73;
+  const j = {square:.78, round:.68, long:.42, oval:.45}[f.sh] || .45;
+  const sk = f.s, hc = f.hc, bc = f.bc || hc, L = 50 - W, R = 50 + W;
+  const skL = mix(sk, "#ffffff", .35), skD = mix(sk, "#4a2416", .42), hcL = mix(hc, "#ffffff", .35), hcD = mix(hc, "#000000", .55);
+  const rL = mix(f.r, "#ffffff", .3), rD = mix(f.r, "#000000", .55), r2L = mix(f.r2, "#ffffff", .3), r2D = mix(f.r2, "#000000", .45);
+  const H = `url(#${id}h)`, SK = `url(#${id}s)`, ink = "#1e1612";
+  let o = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(c.n)} 초상"${c.st ? ' class="dead"' : ""}><defs>
+<radialGradient id="${id}bg" cx="50%" cy="38%" r="78%"><stop offset="0" stop-color="${mix(gc, "#f0c878", .55)}"/><stop offset=".55" stop-color="${mix(gc, "#2a1c10", .55)}"/><stop offset="1" stop-color="#070606"/></radialGradient>
+<radialGradient id="${id}s" cx="40%" cy="36%" r="72%"><stop offset="0" stop-color="${skL}"/><stop offset=".5" stop-color="${sk}"/><stop offset="1" stop-color="${skD}"/></radialGradient>
+<linearGradient id="${id}sh" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+<linearGradient id="${id}h" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${hcL}"/><stop offset=".4" stop-color="${hc}"/><stop offset="1" stop-color="${hcD}"/></linearGradient>
+<linearGradient id="${id}r" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${rL}"/><stop offset=".5" stop-color="${f.r}"/><stop offset="1" stop-color="${rD}"/></linearGradient>
+<linearGradient id="${id}r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${r2L}"/><stop offset="1" stop-color="${r2D}"/></linearGradient>
+<radialGradient id="${id}ir" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#7a5638"/><stop offset=".6" stop-color="#3a2618"/><stop offset="1" stop-color="#120b07"/></radialGradient>
+<radialGradient id="${id}v" cx="50%" cy="45%" r="70%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+</defs>`;
+  // 배경: 진영색 어둠 + 머리 뒤 후광
+  o += `<rect width="100" height="100" fill="url(#${id}bg)"/><ellipse cx="54" cy="40" rx="34" ry="30" fill="#ffe2a0" opacity=".22"/>` + [[18,22],[80,16],[86,44],[12,52],[70,8],[30,10]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${.5+(i%3)*.35}" fill="#fff4cc" opacity=".7"/>`).join("");
+  // 뒷머리
+  const back = {
+    long: `<path d="M${L-4} 40 Q${L-9} 70 ${L-6} 96 L${R+6} 96 Q${R+9} 70 ${R+4} 40 Z" fill="${H}"/>`,
+    pony: `<path d="M58 24 Q86 28 80 62 Q77 72 70 76 Q75 54 60 32 Z" fill="${H}"/>`,
+    bun: `<circle cx="50" cy="22" r="10" fill="${H}"/>`,
+    wild: `<path d="M${L-8} 52 L${L-12} 38 L${L-4} 34 L${L-6} 20 L${L+6} 22 L44 10 L52 18 L60 9 L64 21 L${R+6} 18 L${R+5} 32 L${R+13} 36 L${R+8} 50 Z" fill="${H}"/>`,
+    hood: `<path d="M${L-11} 100 Q${L-14} 26 50 18 Q${R+14} 26 ${R+11} 100 Z" fill="${H}"/>`
+  }[f.h] || "";
+  o += back;
+  // 몸·옷 (어깨 볼륨 + 깃 장식선)
+  const sw = f.big ? 2 : 7;
+  o += `<path d="M${sw} 100 C${sw+2} 83 24 78 ${L-3} 77 L${R+3} 77 C76 78 ${100-sw-2} 83 ${100-sw} 100 Z" fill="url(#${id}r)"/>`;
+  o += `<path d="M${sw+4} 96 C${sw+8} 86 22 82 30 80" stroke="#fff" stroke-opacity=".18" stroke-width="1.6" fill="none"/>`;
+  o += `<rect x="44" y="63" width="12" height="18" fill="${sk}"/><rect x="44" y="63" width="12" height="18" fill="#000" opacity=".22"/><ellipse cx="50" cy="${C2+2}" rx="${W*.6}" ry="4" fill="#000" opacity=".35"/>`;
+  o += `<path d="M41 77 L53 100 L59 100 L47 77 Z" fill="url(#${id}r2)"/><path d="M59 77 L46 95 L49 100 L63 78 Z" fill="url(#${id}r2)"/>`;
+  o += `<path d="M41 77 L53 100 M59 77 L46 95" stroke="#d8b867" stroke-opacity=".75" stroke-width=".9" fill="none"/>`;
+  if (f.ac === "beads" || f.ac === "skull") {
+    for (let i = 0; i < 9; i++) { const a = Math.PI * (.15 + .7 * i / 8), x = 50 - Math.cos(a) * 17, y = 80 + Math.sin(a) * 9;
+      o += f.ac === "skull"
+        ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#e6dfcc"/><circle cx="${(x-.8).toFixed(1)}" cy="${(y-.3).toFixed(1)}" r=".55" fill="#222"/><circle cx="${(x+.8).toFixed(1)}" cy="${(y-.3).toFixed(1)}" r=".55" fill="#222"/>`
+        : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.3" fill="#7a3b1e"/><circle cx="${(x-.7).toFixed(1)}" cy="${(y-.7).toFixed(1)}" r=".7" fill="#fff" opacity=".45"/>`; }
   }
+  // 귀·얼굴 (입체 음영)
+  const er = f.ear ? [4.8, 8] : [3.6, 6];
+  o += `<ellipse cx="${L+.5}" cy="${f.ear ? 53 : 51}" rx="${er[0]}" ry="${er[1]}" fill="${SK}"/><ellipse cx="${R-.5}" cy="${f.ear ? 53 : 51}" rx="${er[0]}" ry="${er[1]}" fill="${skD}"/>`;
+  const fp = `M${L} 46 C${L} 21 ${R} 21 ${R} 46 C${R} 62 ${50+W*j} ${C2} 50 ${C2} C${50-W*j} ${C2} ${L} 62 ${L} 46 Z`;
+  o += `<path d="${fp}" fill="${SK}"/><path d="${fp}" fill="url(#${id}sh)"/>`;
+  o += `<path d="M${R-.5} 40 C${R+.6} 54 ${50+W*j+3} ${C2-4} 53 ${C2-.6}" stroke="${mix(gc, "#ffffff", .55)}" stroke-opacity=".55" stroke-width="1.1" fill="none"/>`;
+  o += `<ellipse cx="${L+7}" cy="56" rx="4.5" ry="2.6" fill="#fff" opacity=".14"/><ellipse cx="50" cy="38" rx="9" ry="3" fill="#fff" opacity=".12"/>`;
+  if (f.fat) o += `<ellipse cx="${L+7}" cy="60" rx="5" ry="3" fill="#e0806a" opacity=".22"/><ellipse cx="${R-7}" cy="60" rx="5" ry="3" fill="#c05a48" opacity=".2"/>`;
+  if (f.ac === "fullmask") {
+    o += `<path d="${fp}" fill="#f1eee8"/><path d="${fp}" fill="url(#${id}sh)"/><path d="M39 50 L46 51 M54 51 L61 50" stroke="#333" stroke-width="1.8"/><path d="M47 65 L53 65" stroke="#888" stroke-width="1"/>`;
+  } else {
+    // 눈두덩 그늘
+    o += `<ellipse cx="41" cy="48" rx="6.5" ry="3.6" fill="#3a1d10" opacity=".14"/><ellipse cx="59" cy="48" rx="6.5" ry="3.6" fill="#3a1d10" opacity=".2"/>`;
+    // 눈썹
+    const by = 43, bcol = f.b === "lwhite" ? "#f1eee8" : mix(hc, "#000000", .15);
+    const brow = {
+      soft: [`M36 ${by+1} Q41 ${by-2} 46 ${by}`, `M54 ${by} Q59 ${by-2} 64 ${by+1}`, 2],
+      thick: [`M35 ${by} L46 ${by-1}`, `M54 ${by-1} L65 ${by}`, 3.6],
+      sharp: [`M35 ${by-2} L46 ${by+1}`, `M54 ${by+1} L65 ${by-2}`, 2.6],
+      straight: [`M36 ${by} L46 ${by}`, `M54 ${by} L64 ${by}`, 2.4],
+      raised: [`M36 ${by} Q40 ${by-5} 46 ${by-1}`, `M54 ${by-1} Q60 ${by-5} 64 ${by}`, 2.2],
+      lwhite: [`M46 ${by-1} Q38 ${by-3} 33 ${by+7}`, `M54 ${by-1} Q62 ${by-3} 67 ${by+7}`, 2.8],
+      fierce: [`M34 ${by-3} Q40 ${by-2} 46.5 ${by+1.5}`, `M53.5 ${by+1.5} Q60 ${by-2} 66 ${by-3}`, 3.8]
+    }[f.b];
+    if (brow) o += `<path d="${brow[0]}" stroke="${bcol}" stroke-width="${brow[2]}" fill="none" stroke-linecap="round"/><path d="${brow[1]}" stroke="${bcol}" stroke-width="${brow[2]}" fill="none" stroke-linecap="round"/>`;
+    // 눈: 흰자 + 그라데이션 홍채 + 반사광
+    const irisCol = {glow: "#c81e2c", glowB: "#7fc3e6", glowG: "#c7c24a"}[f.e];
+    const eye = (x, s) => {
+      if (f.e === "none") return "";
+      if (f.e === "closed") return `<path d="M${x-4} 49.5 Q${x} 52.2 ${x+4} 49.5" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+      if (f.e === "hollow") return `<ellipse cx="${x}" cy="50" rx="4.6" ry="3.6" fill="#000" opacity=".5"/><circle cx="${x}" cy="50.3" r="1.1" fill="#d8d0c0"/>`;
+      const h = {sleepy:1, narrow:1.15, long:1.45, sharp:1.6, bold:2.4}[f.e] || 1.85;
+      const w = f.e === "long" ? 5 : 4.3, tl = {sharp:1.3, long:.9}[f.e] || 0;
+      const ox = x + w * s, ix = x - w * s, oy = 50 - tl, iy = 50 + tl * .3, eid = `${id}e${s > 0 ? "r" : "l"}`;
+      const al = `M${ix} ${iy} Q${x} ${50 - h * 1.7} ${ox} ${oy} Q${x} ${50 + h * 1.15} ${ix} ${iy} Z`;
+      const ir = Math.min(2.5, h * 1.2);
+      let e = `<clipPath id="${eid}"><path d="${al}"/></clipPath><path d="${al}" fill="#ece4d8"/>`;
+      e += `<g clip-path="url(#${eid})"><circle cx="${x}" cy="49.9" r="${ir}" fill="${irisCol || `url(#${id}ir)`}"/><circle cx="${x}" cy="49.9" r="${ir * .42}" fill="#080605"/><rect x="${x-6}" y="${50 - h * 1.7}" width="12" height="${h * .9}" fill="#000" opacity=".22"/></g>`;
+      e += `<circle cx="${x - .8}" cy="49.1" r=".6" fill="#fff"/>`;
+      e += `<path d="M${ix} ${iy} Q${x} ${50 - h * 1.7} ${ox} ${oy}" stroke="${ink}" stroke-width="${f.e === "sleepy" ? 1.9 : 1.4}" fill="none" stroke-linecap="round"/>`;
+      e += `<path d="M${ix + .6 * s} ${iy + .4} Q${x} ${50 + h * 1.15} ${ox - .4 * s} ${oy + .3}" stroke="${ink}" stroke-opacity=".25" stroke-width=".8" fill="none"/>`;
+      if (f.e === "sleepy" || f.g === "f" || f.e === "long") e += `<path d="M${ix} ${iy - 1.2} Q${x} ${50 - h * 1.7 - 1.6} ${ox} ${oy - 1}" stroke="${ink}" stroke-opacity=".28" stroke-width=".7" fill="none"/>`;
+      if (irisCol) e += `<circle cx="${x}" cy="49.9" r="${ir + 1.5}" fill="${irisCol}" opacity=".25"/>`;
+      return e;
+    };
+    o += eye(41, -1) + eye(59, 1);
+    // 코: 그늘면 + 콧등 하이라이트
+    o += `<path d="M51.5 47 Q53.5 55 53.2 59.5 Q51 61 48.5 60.2" fill="#3a1d10" opacity=".16"/>`;
+    o += `<path d="M49.4 46 L49 56" stroke="#fff" stroke-opacity=".3" stroke-width="1.1" stroke-linecap="round"/>`;
+    o += `<path d="M47.2 59.6 Q50 61.4 52.8 59.6" stroke="#3a1d10" stroke-opacity=".45" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+    // 입
+    const lip = f.g === "f" ? "#b8615a" : mix(sk, "#7a3328", .45);
+    if (f.g === "f") o += `<path d="M46.4 65.4 Q48.4 64 50 64.8 Q51.6 64 53.6 65.4 Q50 66 46.4 65.4 Z" fill="${mix(lip, "#000000", .15)}"/><path d="M46.6 65.5 Q50 68.6 53.4 65.5 Q50 66.2 46.6 65.5 Z" fill="${lip}"/><ellipse cx="50" cy="66.7" rx="1.6" ry=".5" fill="#fff" opacity=".35"/>`;
+    else {
+      const m = f.e === "sleepy" ? `M45 65 Q50 68 55 64.4` : f.e === "bold" ? `M44.5 64.6 Q50 68.6 55.5 64.6` : `M46 65.4 Q50 66 54 65.4`;
+      o += `<path d="${m}" stroke="${mix(lip, "#000000", .3)}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M47.5 67.2 Q50 68.4 52.5 67.2" stroke="#3a1d10" stroke-opacity=".25" stroke-width="1" fill="none"/>`;
+    }
+    // 수염
+    const bd = {
+      stub: `<path d="M${L+3} 58 C${L+5} 70 ${50-W*j} ${C2-1} 50 ${C2-1} C${50+W*j} ${C2-1} ${R-5} 70 ${R-3} 58 C${R-8} 66 56 69 50 69 C44 69 ${L+8} 66 ${L+3} 58 Z" fill="${bc}" opacity=".38"/>`,
+      goatee: `<path d="M44 63 Q50 61 56 63" stroke="${bc}" stroke-width="1.8" fill="none"/><path d="M47 69 Q50 ${C2+4} 53 69 Z" fill="${H}"/>`,
+      must: `<path d="M43.5 63.5 Q50 60.5 56.5 63.5" stroke="${bc}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+      long: `<path d="M43 63 Q50 60.5 57 63" stroke="${bc}" stroke-width="2.2" fill="none"/><path d="M${L+6} 62 Q46 70 50 95 Q54 70 ${R-6} 62 Q56 70 50 70 Q44 70 ${L+6} 62 Z" fill="${f.bc ? mix(bc, "#000000", .1) : H}"/><path d="M49 72 Q49.5 84 50 92" stroke="#fff" stroke-opacity=".25" stroke-width=".8" fill="none"/>`,
+      full: `<path d="M${L+1} 52 C${L+2} 72 ${50-W*j} ${C2+5} 50 ${C2+6} C${50+W*j} ${C2+5} ${R-2} 72 ${R-1} 52 C${R-6} 64 56 67 50 67 C44 67 ${L+6} 64 ${L+1} 52 Z" fill="${H}"/><path d="M44 63 Q50 60.5 56 63" stroke="${bc}" stroke-width="2.4" fill="none"/>`
+    }[f.bd];
+    if (bd) o += bd;
+    if (f.mk === "scarR") o += `<path d="M40 36 L42.5 57" stroke="#7d2a20" stroke-width="1.9" stroke-linecap="round"/><path d="M40.6 36.5 L43 56.5" stroke="#f0b8a0" stroke-opacity=".5" stroke-width=".6"/><path d="M39.4 42 L43 41.4 M40.2 48 L43.6 47.4" stroke="#7d2a20" stroke-width="1"/>`;
+    if (f.mk === "scars") o += `<path d="M38 52 L45 57 M56 40 L61 47 M57 58 L63 55" stroke="#8a3a2c" stroke-width="1.3" stroke-linecap="round"/><path d="M38.4 51.6 L45.2 56.4 M56.4 39.6 L61.2 46.4" stroke="#f0b8a0" stroke-opacity=".45" stroke-width=".5"/>`;
+    if (f.mk === "burn") o += `<path d="M58 55 Q66 52 ${R-2} 58 Q64 66 57 62 Z" fill="#a8452f" opacity=".5"/>`;
+    if (f.ac === "mask") o += `<path d="M${L} 55 Q50 52 ${R} 55 C${R} 64 ${50+W*j} ${C2} 50 ${C2} C${50-W*j} ${C2} ${L} 64 ${L} 55 Z" fill="#141416"/><path d="M${L+2} 56 Q50 53.4 ${R-2} 56" stroke="#fff" stroke-opacity=".18" stroke-width="1" fill="none"/>`;
+  }
+  // 앞머리 + 머릿결 하이라이트
+  const cap = `M${L-1} 46 C${L-2} 17 ${R+2} 17 ${R+1} 46 C${R-3} 35 58 31 50 31 C42 31 ${L+3} 35 ${L-1} 46 Z`;
+  const shine = `<path d="M${L+4} 33 Q50 22 ${R-6} 30" stroke="#fff" stroke-opacity=".28" stroke-width="1.3" fill="none"/>`;
+  const knot = (x, y) => `<circle cx="${x}" cy="${y}" r="6.5" fill="${H}"/><path d="M${x-3.5} ${y-3} Q${x} ${y-5.5} ${x+3} ${y-2.5}" stroke="#fff" stroke-opacity=".35" stroke-width="1" fill="none"/><rect x="${x-4}" y="${y+3}" width="8" height="2.4" rx="1" fill="#000" opacity=".35"/>`;
+  switch (f.h) {
+    case "top": o += `<path d="${cap}" fill="${H}"/>` + shine + knot(50, 17); break;
+    case "mtop": o += `<path d="${cap}" fill="${H}"/>` + shine + knot(53, 17) + `<path d="M46 31 Q42 38 44 44 M55 30 Q60 36 57 41" stroke="${hc}" stroke-width="1.4" fill="none"/>`; break;
+    case "crop": o += `<path d="M${L} 43 C${L-1} 21 ${R+1} 21 ${R} 43 C${R-4} 33 ${L+4} 33 ${L} 43 Z" fill="${H}"/>` + shine; break;
+    case "long": o += `<path d="${cap}" fill="${H}"/><path d="M50 26 C${L-6} 28 ${L-5} 52 ${L-3} 72 L${L+2} 72 C${L+2} 52 ${L+6} 37 50 32 Z" fill="${H}"/><path d="M50 26 C${R+6} 28 ${R+5} 52 ${R+3} 72 L${R-2} 72 C${R-2} 52 ${R-6} 37 50 32 Z" fill="${H}"/>` + shine + knot(50, 19); break;
+    case "bun": o += `<path d="M${L-1} 47 C${L-2} 19 ${R+2} 19 ${R+1} 47 C${R-2} 37 57 32 50 33 C43 32 ${L+2} 37 ${L-1} 47 Z" fill="${H}"/>` + shine; break;
+    case "pony": o += `<path d="${cap}" fill="${H}"/>` + shine + `<rect x="58" y="24" width="5" height="6" rx="1" fill="#000" opacity=".4"/>`; break;
+    case "wild": o += `<path d="M${L-2} 46 L${L} 30 L44 34 L46 25 L52 32 L56 24 L58 33 L${R} 29 L${R+2} 46 C${R-4} 36 56 33 50 34 C44 33 ${L+4} 36 ${L-2} 46 Z" fill="${H}"/>`; break;
+    case "cap": o += `<path d="${cap}" fill="${H}"/><path d="M${L-1} 36 L${L+3} 13 L${R-3} 13 L${R+1} 36 Q50 31 ${L-1} 36 Z" fill="#1c1c20"/><path d="M${L+3} 14 L${L+1} 33" stroke="#fff" stroke-opacity=".2" stroke-width="1.2"/><path d="M${L+1} 33 Q50 28 ${R-1} 33" stroke="#666" stroke-width="1" fill="none"/>`; break;
+    case "wrap": { const wc = f.wc || "#8a7354"; o += `<path d="M${L-1} 44 C${L-2} 17 ${R+2} 17 ${R+1} 44 C${R-3} 37 58 34 50 34 C42 34 ${L+3} 37 ${L-1} 44 Z" fill="${wc}"/><path d="M${L-1} 44 C${L-2} 17 ${R+2} 17 ${R+1} 44" fill="none" stroke="#000" stroke-opacity=".25"/><path d="M${R} 34 L${R+9} 40 L${R+6} 46 Z" fill="${mix(wc, "#000000", .25)}"/><path d="M${L+3} 30 Q50 21 ${R-5} 28" stroke="#fff" stroke-opacity=".2" stroke-width="1.3" fill="none"/>`; break; }
+    case "helm": { const hm = f.hm || "#8a8f96", hmL = mix(hm, "#ffffff", .55), hmD = mix(hm, "#000000", .55);
+      o += `<linearGradient id="${id}hm" x1=".15" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${hmL}"/><stop offset=".45" stop-color="${hm}"/><stop offset="1" stop-color="${hmD}"/></linearGradient>`;
+      o += `<path d="M${L-3} 44 C${L-4} 12 ${R+4} 12 ${R+3} 44 L${R-1} 39 Q50 34 ${L+1} 39 Z" fill="url(#${id}hm)"/>`;
+      o += `<path d="M${L-1} 38 Q50 31 ${R+1} 38 L${R+1} 42 Q50 35.5 ${L-1} 42 Z" fill="#c9a548"/><path d="M${L} 38.6 Q50 32 ${R} 38.6" stroke="#fff3c4" stroke-opacity=".6" stroke-width=".6" fill="none"/>`;
+      o += `<path d="M50 14 L50 37" stroke="${hmL}" stroke-opacity=".6" stroke-width="1.2"/><path d="M${L+4} 30 Q50 18 ${R-6} 27" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none"/>`;
+      o += `<path d="M48 14 L50 7 L52 14 Z" fill="#c9a548"/><path d="M50 9 Q44 12 43 20 M50 9 Q56 12 57 20 M50 9 Q50 14 50 19" stroke="${f.tc || "#b3261e"}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      o += `<path d="M${L-3} 44 Q${L-6} 54 ${L-4} 62 L${L} 60 L${L} 44 Z M${R+3} 44 Q${R+6} 54 ${R+4} 62 L${R} 60 L${R} 44 Z" fill="url(#${id}hm)"/>`; break; }
+    case "hood": o += `<path d="M${L-7} 86 Q${L-9} 25 50 22 Q${R+9} 25 ${R+7} 86 L${R+1} 86 Q${R+2} 31 50 29 Q${L-2} 31 ${L-1} 86 Z" fill="${H}"/><path d="M${L-1} 86 Q${L-2} 31 50 29 Q${R+2} 31 ${R+1} 86" stroke="#000" stroke-opacity=".35" fill="none"/>`; break;
+    case "bald": o += `<ellipse cx="44" cy="29" rx="7" ry="3" fill="#fff" opacity=".3"/>`; if (f.mk === "dots") for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) o += `<circle cx="${45+k*5}" cy="${25+i*3.4}" r=".9" fill="#7a4a2c"/>`; break;
+  }
+  // 장신구 (금속·옥 광택)
+  if (f.ac === "pin") o += `<path d="M58 21 L74 12" stroke="#3f8f6a" stroke-width="2.6" stroke-linecap="round"/><path d="M59 20.4 L73 12.6" stroke="#bfe8d2" stroke-opacity=".6" stroke-width=".7"/><circle cx="74.5" cy="11.5" r="2.4" fill="#6fbf98"/><circle cx="73.8" cy="10.8" r=".8" fill="#fff" opacity=".7"/>`;
+  if (f.ac === "pinS") o += `<path d="M56 18 L72 11" stroke="#b7bbc2" stroke-width="2.2" stroke-linecap="round"/><circle cx="72" cy="11" r="2" fill="#eceef1"/>`;
+  if (f.ac === "pinW") o += `<path d="M30 22 L44 16" stroke="#e8ede8" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="22" r="2.6" fill="#f7faf7"/>`;
+  if (f.ac === "crown") o += `<path d="M45 13 L46 8 L50 11 L54 8 L55 13 Z" fill="#c9a548"/><path d="M45.5 12.4 L54.5 12.4" stroke="#fff3c4" stroke-opacity=".7" stroke-width=".6"/>`;
+  if (f.ac === "band") o += `<path d="M${L-1} 37 Q50 31 ${R+1} 37 L${R+1} 41 Q50 35 ${L-1} 41 Z" fill="${f.r === "#a4161a" ? "#e2652b" : "#b23a2e"}"/><path d="M${L} 37.6 Q50 32 ${R} 37.6" stroke="#fff" stroke-opacity=".3" stroke-width=".6" fill="none"/><path d="M${R} 38 L${R+10} 45 M${R} 40 L${R+7} 49" stroke="#9c2f25" stroke-width="2"/>`;
+  if (f.pl) { const pc = f.pl === 1 ? "#d8b46a" : f.pl; o += `<path d="M46 15 Q30 2 4 6 M54 15 Q70 2 96 6" stroke="${pc}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M46 15 Q30 2 4 6 M54 15 Q70 2 96 6" stroke="#5a3a1a" stroke-width="2.4" stroke-dasharray="1.2 3" fill="none"/>`; }
+  if (f.bell) for (let i = 0; i < 4; i++) { const x = 38 + i * 3.2, y = 84 + i * 3.4; o += `<circle cx="${x}" cy="${y}" r="1.6" fill="#d8b04a"/><circle cx="${x - .5}" cy="${y - .5}" r=".5" fill="#fff" opacity=".7"/>`; }
+  // 비네팅
+  o += `<rect width="100" height="100" fill="url(#${id}v)"/>`;
+  return o + "</svg>";
+}
+
+/* ── 프롬프트 */
+const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+function prompt(c) {
+  const e = c.en;
+  return `${ST.anchor}. Character design sheet of ${e.who}. ${cap1(e.age)}, East Asian, ancient Chinese wuxia world. Face: ${e.face}. Eyes: ${e.eyes}. Hair: ${e.hair}. Distinguishing features: ${e.marks}. Build: ${e.build}. Outfit: ${e.outfit}. Props: ${e.props}. Expression and aura: ${e.aura}.${e.ref ? ` Facial impression reference (face only; keep the outfit exactly as described above): ${e.ref}.` : ""} Keep the same character in every image: identical face, hairstyle and outfit. Front view and three-quarter view, full body and close-up portrait, plain light background.`;
+}
+const negp = () => ST.neg;
+
+/* ── 상태 */
+let beats = [], db = null, canWrite = true, filter = "";
+const status = t => { $("#status").textContent = t; };
+
+/* ── 스토리보드 그리기 */
+const av = ids => (ids || []).filter(id => byId[id]).slice(0, 9).map(id => `<span title="${esc(byId[id].n)}">${face(byId[id])}</span>`).join("") + ((ids || []).length > 9 ? `<span class="note">+${ids.length - 9}</span>` : "");
+const beatHTML = b => `<button type="button" class="beat ${esc(b.st)}${filter && !(b.ch || []).includes(filter) ? " dim" : ""}" data-b="${esc(b.id)}">
+  <span class="ep">${esc(b.ep || (b.p === "idea" ? "아이디어" : "회차 미정"))}</span><span class="chip ${esc(b.st)}">${esc(b.st)}</span>
+  <span class="t">${esc(b.t)}</span>${moreHTML(b)}<span class="av">${av(b.ch)}</span></button>`;
+function moreHTML(b) {
+  const r = b.rec || [], ok = r.filter(x => x.ok).length;
+  if (!b.d && !r.length) return "";
+  return `<span class="more">${b.d ? "상세 있음" : ""}${b.d && r.length ? " · " : ""}${r.length ? `추천 ${r.length}개${ok ? ` · <b>채택 ${ok}</b>` : ""}` : ""}</span>`;
+}
+function sorted(p) { return beats.filter(b => String(b.p) === p).sort((a, z) => (a.o ?? 0) - (z.o ?? 0)); }
+function partHTML(p) {
+  const list = sorted(p.id);
+  return `<div class="part" data-p="${p.id}"><div class="pnode" id="pn-${p.id}"><b>${esc(p.n)}</b><span>${esc(p.ep)} · ${esc(p.theme)}</span><span>장면 ${list.length}개</span>${canWrite && db ? `<button type="button" data-add="${p.id}">장면 추가</button>` : ""}</div>
+  <div class="beats">${list.map(beatHTML).join("") || `<div class="empty">아직 장면이 없습니다</div>`}</div></div>`;
+}
+function renderMap() {
+  const P = S.parts, map = $("#map");
+  const ideas = sorted("idea");
+  map.innerHTML = `<svg id="wires" aria-hidden="true"></svg>
+  <div class="col L">${P.filter(p => p.side === "L").map(partHTML).join("")}</div>
+  <div class="hubwrap"><div class="hub" id="hub"><small>핵심 질문</small><b>${esc(S.question)}</b><small>${esc(S.sub)}</small></div>
+    <div class="threads">${S.threads.map(t => `<div class="thread"><b>${esc(t.n)}</b><ol>${t.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>`).join("")}</div>
+    <div class="ideas"><h3>아이디어 보관함 ${canWrite && db ? `<button type="button" class="btn" data-add="idea">추가</button>` : ""}</h3><div class="beats">${ideas.map(beatHTML).join("") || `<p class="note">비어 있음</p>`}</div></div>
+  </div>
+  <div class="col R">${P.filter(p => p.side === "R").map(partHTML).join("")}</div>`;
+  if (!beats.length && !db) map.insertAdjacentHTML("beforeend", "");
+  wire();
+}
+function wire() {
+  const map = $("#map"), svg = $("#wires"); if (!svg) return;
+  const mr = map.getBoundingClientRect(), mobile = innerWidth <= 900;
+  const box = el => { const r = el.getBoundingClientRect(); return {l:r.left-mr.left, r:r.right-mr.left, t:r.top-mr.top, b:r.bottom-mr.top, cx:(r.left+r.right)/2-mr.left, cy:(r.top+r.bottom)/2-mr.top}; };
+  const curve = (a, z) => {
+    if (mobile) { const x1 = a.l + 18, y1 = a.b, x2 = z.l, y2 = z.cy; return `M${x1} ${y1} C${x1} ${y2} ${x1} ${y2} ${x2} ${y2}`; }
+    const lt = z.cx < a.cx, x1 = lt ? a.l : a.r, x2 = lt ? z.r : z.l, m = (x1 + x2) / 2;
+    return `M${x1} ${a.cy} C${m} ${a.cy} ${m} ${z.cy} ${x2} ${z.cy}`;
+  };
+  let d = "";
+  const hub = $("#hub");
+  for (const p of S.parts) {
+    const pn = document.getElementById("pn-" + p.id); if (!pn) continue;
+    const pb = box(pn);
+    if (!mobile) d += `<path d="${curve(box(hub), pb)}"/>`;
+    pn.parentElement.querySelectorAll(".beat").forEach(b => { d += `<path d="${curve(pb, box(b))}"/>`; });
+  }
+  svg.innerHTML = d;
+}
+const ro = new ResizeObserver(() => wire());
+ro.observe($("#map"));
+
+/* ── 인물 */
+function renderCast() {
+  $("#cast").innerHTML = G.map(g => {
+    const list = C.filter(c => c.g === g.id);
+    return `<section class="grp ${g.id === "lead" ? "lead" : ""}"><h2><i style="background:${g.c}"></i>${esc(g.n)} <span>${list.length}명</span></h2>
+    <div class="cards">${list.map(c => `<button type="button" class="card" data-c="${c.id}">${face(c)}<b>${esc(c.n)}</b>${c.m ? `<span class="md">(${esc(c.m)})</span>` : ""}${c.al ? `<span class="al">${esc(c.al)}</span>` : ""}<span class="rl">${esc(c.role)}<br>${esc(c.realm)}${c.st ? " · " + esc(c.st) : ""}</span></button>`).join("")}</div></section>`;
+  }).join("");
+  const sel = $("#who");
+  sel.innerHTML = `<option value="">모든 장면</option>` + G.map(g => `<optgroup label="${esc(g.n)}">${C.filter(c => c.g === g.id).map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join("")}</optgroup>`).join("");
+  sel.value = filter;
+}
+
+/* ── 설정집 */
+const LO = window.LORE;
+const pz = o => o && o.p ? `<span class="pz">제안</span>` : "";
+const pzs = t => esc(t).replace(/\(제안\)/g, `<span class="pz">제안</span>`);
+const relSet = new Set(Object.keys(LO.relTypes));
+function relSVG() {
+  const N = LO.relNodes, R = 30;
+  let e = "", n = "";
+  LO.relEdges.forEach(([a, b, t, lab, p], i) => {
+    if (!N[a] || !N[b] || !relSet.has(t)) return;
+    const [x1, y1] = N[a], [x2, y2] = N[b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, k = (i % 2 ? 1 : -1) * 0.12;
+    const cx = mx - dy * k, cy = my + dx * k;
+    e += `<g class="e" data-a="${a}" data-b="${b}" data-t="${t}"><path d="M${x1} ${y1} Q${cx.toFixed(0)} ${cy.toFixed(0)} ${x2} ${y2}" stroke="${LO.relTypes[t][1]}"${p ? ' stroke-dasharray="6 5"' : ""}${t === "plot" || t === "foe" || t === "cmd" ? ` marker-end="url(#ar-${t})"` : ""}/><text x="${((mx + cx) / 2).toFixed(0)}" y="${((my + cy) / 2).toFixed(0)}" text-anchor="middle">${esc(lab)}${p ? " (제안)" : ""}</text></g>`;
+  });
+  for (const [id, [x, y]] of Object.entries(N)) {
+    const c = byId[id]; if (!c) continue;
+    const g = G.find(z => z.id === c.g);
+    n += `<g class="n" data-n="${id}" tabindex="0" role="button" aria-label="${esc(c.n)}"><rect x="${x - R - 2}" y="${y - R - 2}" width="${2 * R + 4}" height="${2 * R + 4}" rx="8" fill="${g ? g.c : "#888"}"/>${face(c).replace("<svg ", `<svg x="${x - R}" y="${y - R}" width="${2 * R}" height="${2 * R}" `)}<text x="${x}" y="${y + R + 15}">${esc(c.n.replace(/ \(.*\)/, ""))}</text></g>`;
+  }
+  const mk = Object.entries(LO.relTypes).map(([t, [, col]]) => `<marker id="ar-${t}" viewBox="0 0 10 10" refX="36" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="${col}"/></marker>`).join("");
+  return `<svg id="rel" viewBox="-10 0 1020 830" role="img" aria-label="인물 관계도"><defs>${mk}</defs>${e}${n}</svg>`;
+}
+function facHTML(f) {
+  const tbd = !f.head || f.head === "미정";
+  const ar = f.arts, arH = ar ? `<div class="arts"><b>무공</b>${ar.work.length ? `<div><span class="lb">작품</span><span>${ar.work.map(w => `<span class="aw">${pz(w)}${esc(w.v)}</span>`).join("")}</span></div>` : ""}${ar.genre.length ? `<div><span class="lb">장르 관례</span>${esc(ar.genre.join(" · "))}</div>` : ""}${ar.real.length ? `<div><span class="lb">현실 근거</span>${esc(ar.real.join(" · "))}</div>` : ""}</div>` : "";
+  return `<article class="fac${!f.traits.length && !(f.props || []).length ? " tbd" : ""}${f.tag ? " isp" : ""}"><h4>${f.tag ? `<span class="pz">제안</span>` : ""}${esc(f.n)}</h4>
+    <div class="meta"><span>위치 · ${pzs(f.region)}</span><span>수장 · ${pzs(f.head)}</span>${f.relic ? `<span>신물 · ${esc(f.relic)}</span>` : ""}${f.part ? `<span>등장 · ${esc(f.part)}</span>` : ""}</div>
+    <ul>${f.traits.map(t => `<li>${esc(t)}</li>`).join("")}${(f.props || []).map(t => `<li><span class="pz">제안</span>${esc(t)}</li>`).join("")}</ul>
+    ${arH}
+    ${f.chars.length ? `<div class="who">${f.chars.filter(id => byId[id]).map(id => `<button type="button" data-c="${id}" title="${esc(byId[id].n)}">${face(byId[id])}</button>`).join("")}</div>` : ""}</article>`;
+}
+function renderLore() {
+  if (!LO) return;
+  const secs = [["l-ov", "개요"], ["l-rel", "인물 관계도"], ["l-relic", "천마 4대 신물"], ["l-fac", "구파일방·세력"], ["l-sip", "천마십전"], ["l-realm", "무공 경지"], ["l-power", "강진의 능력"], ["l-time", "연표·시간 단위"]];
+  $("#lore").innerHTML = `<nav class="lnav" aria-label="설정집 목차">${secs.map(([id, t]) => `<a href="#lore" data-go="${id}">${t}</a>`).join("")}</nav>
+  <p class="note">설정집.md에서 뽑아 정리했습니다. <span class="pz">제안</span> 표시는 Claude 제안(확정 대기)이고, 표시가 없는 것은 작가 원안 또는 확정 사항입니다.</p>
+  <section class="lsec" id="l-ov"><h2>개요</h2><p style="font-size:17px;margin:0 0 12px">${esc(LO.overview.logline)}</p>
+    <div class="kvs">${LO.overview.facts.map(f => `<div class="${f.p ? "isp" : ""}"><b>${esc(f.k)}</b><span>${pz(f)}${esc(f.v)}</span></div>`).join("")}</div></section>
+  <section class="lsec" id="l-rel"><h2>인물 관계도</h2><p class="note">인물을 누르면 그 인물의 관계만 밝게 보이고, 한 번 더 누르면 인물 상세가 열립니다. 점선은 제안 관계입니다. 아래 단추로 관계 종류를 켜고 끌 수 있습니다.</p>
+    <div class="legend">${Object.entries(LO.relTypes).map(([t, [nm, col]]) => `<button type="button" data-rt="${t}" aria-pressed="true"><i style="background:${col}"></i>${nm}</button>`).join("")}</div>
+    <div class="rel-wrap">${relSVG()}</div></section>
+  <section class="lsec" id="l-relic"><h2>천마 4대 신물</h2><p class="note">200년 전 철원이 지녔던 네 신물. 넷이 모여야 마경이 발동합니다.</p>
+    <div class="relics">${LO.relics.map(r => `<article class="relic"><h3>${esc(r.n)} <small>${esc(r.h)}</small></h3>
+      <dl><dt>제작</dt><dd>${esc(r.maker)}</dd><dt>능력</dt><dd>${esc(r.ability)}</dd><dt>위험</dt><dd>${esc(r.risk)}</dd><dt>봉인</dt><dd>${esc(r.seal)}</dd></dl>
+      <ol class="trail">${r.path.map(x => `<li><span class="w">${esc(x.when)}</span>${pz(x)}${esc(x.v)}</li>`).join("")}</ol>
+      <div class="now"><b>100화 시점</b> · ${esc(r.now)}</div></article>`).join("")}</div>
+    <h3>신물과 철원에 관한 규칙</h3>
+    <div class="kvs">${LO.relicRules.map(r => `<div class="${r.p ? "isp" : ""}"><b>${esc(r.t)}</b><span>${pz(r)}${esc(r.v)}</span></div>`).join("")}</div></section>
+  <section class="lsec" id="l-fac"><h2>구파일방·세력</h2>
+    ${LO.factions.map(g => `<h3>${esc(g.grp)}</h3>${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}${g.list.length ? `<div class="facs">${g.list.map(facHTML).join("")}</div>` : ""}`).join("")}</section>
+  <section class="lsec" id="l-sip"><h2>천마십전</h2><p class="note">${esc(LO.sipjeonNote)}</p>
+    <div class="tscroll"><table class="tbl"><thead><tr><th>자리</th><th>이름 (이명)</th><th>별호</th><th>경지</th><th>무공</th><th>100화 결말</th></tr></thead><tbody>${LO.sipjeon.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
+  <section class="lsec" id="l-realm"><h2>무공 경지</h2><p class="note">큰 경지 7단계 × 세부 4단계</p>
+    <div class="tscroll"><table class="tbl"><thead><tr><th>큰 경지</th><th>의미</th></tr></thead><tbody>${LO.realms.big.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+    <h3>작중 인물의 무위 위치 (1부 시점)</h3><div class="tscroll"><table class="tbl"><thead><tr><th>큰 경지</th><th>초입</th><th>중반</th><th>완숙</th><th>극</th><th>비고</th></tr></thead><tbody>${LO.realms.roster.map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(c => `<td>${c.map(esc).join("<br>") || "—"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <p class="note">${LO.realms.rosterUnknown.length ? `큰 경지 자체가 미정(작가 확인 필요): ${LO.realms.rosterUnknown.map(esc).join(", ")}. ` : ""}고노인은 무공 없음. 근거는 설정집 0번 표 7·24·35·43.</p>
+    <h3>세부 단계</h3><div class="tscroll"><table class="tbl"><tbody>${LO.realms.sub.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+    ${LO.realms.notes.map(r => `<div class="kvs" style="margin-top:12px"><div class="isp"><b>${esc(r.t)}</b><span>${pz(r)}${esc(r.v)}</span></div></div>`).join("")}</section>
+  <section class="lsec" id="l-power"><h2>강진의 능력</h2>
+    <div class="kvs">${LO.power.stages.map(r => `<div class="${r.p ? "isp" : ""}"><b>${esc(r.k)}${r.when ? `<br><small>${esc(r.when)}</small>` : ""}</b><span>${pz(r)}${esc(r.v)}</span></div>`).join("")}</div>
+    <h3>대가</h3><ul>${LO.power.costs.map(r => `<li>${pz(r)}${esc(r.v)}</li>`).join("")}</ul>
+    <h3>별호</h3><ul>${LO.power.alias.map(r => `<li>${pz(r)}${esc(r.v)}</li>`).join("")}</ul></section>
+  <section class="lsec" id="l-time"><h2>연표</h2><p class="note">${esc(LO.timelineNote)}</p>
+    <ol class="trail" style="font-size:15px">${LO.timeline.map(x => `<li><span class="w">${esc(x.when)}</span>${esc(x.v)}</li>`).join("")}</ol>
+    <h3>시간 단위 (작품 표준)</h3><div class="tscroll"><table class="tbl"><tbody>${LO.time.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+}
+let relFocus = "";
+function applyRel() {
+  const svg = $("#rel"); if (!svg) return;
+  const off = new Set([...document.querySelectorAll('.legend [aria-pressed="false"]')].map(b => b.dataset.rt));
+  svg.classList.toggle("focus", !!relFocus);
+  svg.querySelectorAll(".e").forEach(g => {
+    g.style.display = off.has(g.dataset.t) ? "none" : "";
+    g.classList.toggle("on", !!relFocus && (g.dataset.a === relFocus || g.dataset.b === relFocus));
+  });
+  const on = new Set([relFocus]);
+  svg.querySelectorAll(".e.on").forEach(g => { if (g.style.display !== "none") { on.add(g.dataset.a); on.add(g.dataset.b); } });
+  svg.querySelectorAll(".n").forEach(g => g.classList.toggle("on", on.has(g.dataset.n)));
+}
+document.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]");
+  if (go) { e.preventDefault(); document.getElementById(go.dataset.go).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
+  const rt = e.target.closest("[data-rt]");
+  if (rt) { rt.setAttribute("aria-pressed", rt.getAttribute("aria-pressed") !== "true"); applyRel(); return; }
+  const nd = e.target.closest("#rel .n");
+  if (nd) { const id = nd.dataset.n; if (relFocus === id) showChar(id); else { relFocus = id; applyRel(); } return; }
+  if (e.target.closest("#rel")) { relFocus = ""; applyRel(); }
+});
+document.addEventListener("keydown", e => { const nd = e.target.closest && e.target.closest("#rel .n"); if (nd && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); nd.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
+
+/* ── 대화상자 */
+const dlg = $("#dlg"), dbody = $("#dbody");
+function openDlg(html) { dbody.innerHTML = html; if (!dlg.open) dlg.showModal(); dbody.scrollTop = 0; }
+$("#dx").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+function showChar(id) {
+  const c = byId[id]; if (!c) return;
+  const g = G.find(x => x.id === c.g), scenes = beats.filter(b => (b.ch || []).includes(id)).sort((a, z) => String(a.p).localeCompare(String(z.p)) || (a.o - z.o));
+  openDlg(`<div class="dlg"><div class="dhead">${face(c)}<div><h2>${esc(c.n)}</h2>${c.al ? `<p style="margin:4px 0;color:var(--seal)">${esc(c.al)}</p>` : ""}
+    <dl class="kv"><dt>소속</dt><dd>${esc(g ? g.n : "")}</dd><dt>직책</dt><dd>${esc(c.role)}</dd><dt>경지</dt><dd>${esc(c.realm)}</dd>${c.st ? `<dt>상태</dt><dd>${esc(c.st)}</dd>` : ""}</dl></div></div>
+    <div class="box"><h3>설정집 원안 외모·특성</h3><p>${esc(c.canon)}</p></div>
+    ${c.arms ? `<div class="box"><h3>무기·무공</h3>${c.arms.map(a => `<p>${a[2] ? `<span class="pz">제안</span>` : ""}<b>${esc(a[0])}</b> ${esc(a[1])}</p>`).join("")}</div>` : ""}
+    ${c.mdl ? `<div class="box"><h3>작가 지정 모델</h3><p>${esc(c.mdl)}</p></div>` : ""}
+    <div class="box prop"><h3>Claude 제안 외모 (확정 대기)</h3><p>${esc(c.prop)}</p></div>
+    <div class="box"><h3>이미지 생성 프롬프트 (영문) <button type="button" class="btn copy" data-copy="p">복사</button></h3><pre id="cp-p">${esc(prompt(c))}</pre></div>
+    <div class="box"><h3>네거티브 프롬프트 <button type="button" class="btn copy" data-copy="n">복사</button></h3><pre id="cp-n">${esc(negp())}</pre></div>
+    <p class="note">같은 얼굴을 유지하려면 프롬프트를 고치지 말고 그대로 쓰고, 마음에 드는 첫 결과 이미지를 다음 생성 때 앱의 캐릭터 참조(레퍼런스) 이미지로 넣으세요. 스타일 문구는 모든 인물이 같으므로 한 작품처럼 보입니다.</p>
+    ${rtById[id] ? `<div class="acts" style="margin:0"><button type="button" class="btn" data-gort="${id}">무림지도에서 이동 경로 보기</button></div>` : ""}
+    <div class="box"><h3>등장 장면 ${scenes.length}개</h3>${scenes.map(b => `<p>· <b>${esc(b.ep || "아이디어")}</b> ${esc(b.t)}</p>`).join("") || "<p>아직 연결된 장면이 없습니다.</p>"}</div></div>`);
+}
+
+const listHTML = (title, arr) => arr && arr.length ? `<div class="box"><h3>${title}</h3><ul class="pts">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+function recHTML(b) {
+  const r = b.rec || [];
+  if (!r.length) return "";
+  return `<div class="box prop"><h3>추천 상황·설정 (Claude 제안)</h3>
+    <p class="note" style="margin:0 0 8px">받아들일 항목에 체크하면 '채택'으로 저장됩니다. 채택한 항목은 다음 정리 때 설정집 0번 표와 상세 줄거리에 옮겨 적습니다.</p>
+    <div class="recs">${r.map((x, i) => `<label class="rec${x.ok ? " ok" : ""}"><input type="checkbox" data-rec="${i}"${x.ok ? " checked" : ""}${db && canWrite ? "" : " disabled"}><b>${esc(x.t)}</b><span>${esc(x.v || "")}</span></label>`).join("")}</div>
+    <p class="note" id="rec-msg" style="margin:6px 0 0"></p></div>`;
+}
+function showBeat(id) {
+  const b = beats.find(x => x.id === id); if (!b) return;
+  const paras = String(b.d || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+  openDlg(`<div class="dlg scene" data-scene="${esc(b.id)}"><h2>${esc(b.ep || "아이디어")} <span class="chip ${esc(b.st)}">${esc(b.st)}</span></h2>
+    <div><div class="note" style="margin-bottom:4px">요약</div><p class="sum">${esc(b.t)}</p></div>
+    ${paras.length ? `<div class="box"><h3>상세</h3><div class="prose">${paras.map(p => `<p>${esc(p)}</p>`).join("")}</div></div>` : ""}
+    ${listHTML("🎯 힘줄 장면", b.pt)}${listHTML("🧷 깔아둘 것", b.keep)}${listHTML("⛔ 쓰지 말 것", b.no)}
+    ${recHTML(b)}
+    ${b.memo ? `<div class="box"><h3>메모</h3><p>${esc(b.memo)}</p></div>` : ""}
+    <div class="box"><h3>등장인물</h3><div class="av" style="display:flex;flex-wrap:wrap;gap:6px">${(b.ch || []).map(c => byId[c] ? `<button type="button" class="pick" data-c="${c}">${face(byId[c])}${esc(byId[c].n)}</button>` : "").join("")}</div></div>
+    ${(() => { const r = epRange(b.ep); return r && AT.routes.some(x => x.legs.some(l => l[0] <= r[0] && r[0] <= l[1])) ? `<div class="acts"><button type="button" class="btn" data-goatl="${r[0]}">무림지도에서 ${r[0]}화 위치 보기</button></div>` : ""; })()}
+    ${db && canWrite ? `<div class="acts"><button type="button" class="btn" id="sb-edit">장면 고치기</button></div>` : ""}</div>`);
+  const ed = $("#sb-edit"); if (ed) ed.onclick = () => editBeat(b);
+  dbody.querySelectorAll("[data-rec]").forEach(cb => cb.onchange = async () => {
+    const cur = beats.find(x => x.id === b.id) || b, i = Number(cb.dataset.rec);
+    const rec = (cur.rec || []).map((x, j) => j === i ? { ...x, ok: cb.checked } : { ...x });
+    const lab = cb.closest(".rec"); lab.classList.add("busy"); cb.disabled = true;
+    try { await db.doc("beats/" + b.id).update({ rec }); lab.classList.toggle("ok", cb.checked); $("#rec-msg").textContent = cb.checked ? "채택으로 저장했습니다." : "채택을 취소했습니다."; }
+    catch (err) { cb.checked = !cb.checked; $("#rec-msg").textContent = "저장하지 못했습니다: " + (err && err.code || err); }
+    finally { lab.classList.remove("busy"); cb.disabled = false; }
+  });
+}
+function pickHTML(sel) {
+  return G.map(g => `<div><div class="pg">${esc(g.n)}</div><div class="row">${C.filter(c => c.g === g.id).map(c => `<button type="button" class="pick" data-pick="${c.id}" aria-pressed="${sel.includes(c.id)}">${face(c)}${esc(c.n)}</button>`).join("")}</div></div>`).join("");
+}
+function editBeat(b, part) {
+  const isNew = !b;
+  b = b || { id: "b" + Date.now().toString(36), p: part, o: Math.max(0, ...sorted(part).map(x => x.o || 0)) + 1, ep: "", t: "", st: part === "idea" ? "아이디어" : "제안", ch: [], memo: "" };
+  const opts = [...S.parts.map(p => [p.id, p.n]), ["idea", "아이디어 보관함"]];
+  openDlg(`<form class="dlg form" id="bf"><h2>${isNew ? "장면 추가" : "장면 고치기"}</h2>
+    <label>내용<textarea id="f-t" rows="3" required>${esc(b.t)}</textarea></label>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+      <label>회차<input id="f-ep" value="${esc(b.ep)}" placeholder="예: 4~6화"></label>
+      <label>부<select id="f-p">${opts.map(([v, n]) => `<option value="${v}"${String(b.p) === v ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
+      <label>상태<select id="f-st">${["원고", "확정", "제안", "아이디어"].map(s => `<option${b.st === s ? " selected" : ""}>${s}</option>`).join("")}</select></label>
+      <label>순서<input id="f-o" type="number" step="1" value="${esc(b.o)}"></label>
+    </div>
+    <label>상세 (줄글, 빈 줄로 문단 구분)<textarea id="f-d" rows="8">${esc(b.d || "")}</textarea></label>
+    <label>메모<textarea id="f-memo" rows="2">${esc(b.memo || "")}</textarea></label>
+    <div><div class="note">등장인물 — 누르면 선택/해제</div><div class="picks">${pickHTML(b.ch || [])}</div></div>
+    <div class="acts">${isNew ? "" : `<button type="button" class="btn del" id="f-del">삭제</button>`}<button type="button" class="btn" id="f-cancel">취소</button><button class="btn pri">저장</button></div>
+    <p class="note" id="f-msg"></p></form>`);
+  const form = $("#bf");
+  form.onclick = e => { const p = e.target.closest("[data-pick]"); if (p) p.setAttribute("aria-pressed", p.getAttribute("aria-pressed") !== "true"); };
+  $("#f-cancel").onclick = () => dlg.close();
+  if (!isNew) $("#f-del").onclick = async e => {
+    if (e.target.dataset.sure !== "1") { e.target.dataset.sure = "1"; e.target.textContent = "한 번 더 누르면 삭제"; return; }
+    try { await db.doc("beats/" + b.id).delete(); dlg.close(); } catch (err) { $("#f-msg").textContent = "삭제하지 못했습니다: " + (err && err.code || err); }
+  };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const { id: _id, ...keep } = beats.find(x => x.id === b.id) || b;
+    const nb = { ...keep, p: $("#f-p").value, o: Number($("#f-o").value) || 0, ep: $("#f-ep").value.trim(), t: $("#f-t").value.trim(), st: $("#f-st").value, d: $("#f-d").value.trim(), memo: $("#f-memo").value.trim(),
+      ch: [...form.querySelectorAll('[data-pick][aria-pressed="true"]')].map(x => x.dataset.pick) };
+    if (!nb.t) return;
+    try { await db.doc("beats/" + b.id).set(nb); dlg.close(); }
+    catch (err) { if (err && err.code === "invalid_argument") { canWrite = false; renderMap(); } $("#f-msg").textContent = "저장하지 못했습니다: " + (err && err.code || err); }
+  };
+}
+
+/* ── 무림지도 */
+const AT = window.ATLAS || { places: [], routes: [], regions: [], rivers: [], coast: [], edges: [], mountains: [], nationwide: [] };
+const atl = { sel: "", place: "", stop: -1, ep: 0, old: false, zoom: true, measure: false, pts: [], ter: "mix" };
+const hav = (a, b) => { const r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r, h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+const nearReg = (lon, lat) => AT.regions.reduce((m, r) => { const d = (r[1] - lon) ** 2 + (r[2] - lat) ** 2; return d < m[1] ? [r[0], d] : m; }, ["", 1e9])[0];
+const dayTxt = (d, v) => { const lo = d / v[1], hi = d / v[0]; if (hi < 1) return "하루 안"; const a = Math.max(1, Math.round(lo)), b = Math.max(1, Math.round(hi)); return lo < 1 ? `하루~${b}일` : a === b ? `약 ${a}일` : `약 ${a}~${b}일`; };
+function measureBox() {
+  const [A, B] = atl.pts;
+  let o = `<div class="box"><h3>거리 재기 <span class="pz">제안 기준</span></h3>`;
+  if (!A) return o + `<p class="note" style="margin:0">지도에서 출발 지점을 누르세요. 문파·지명을 누르면 그 자리에 정확히 붙고, 빈 곳을 누르면 그 지점을 씁니다.</p></div>`;
+  if (!B) return o + `<p style="margin:0">출발 <b>A · ${esc(A.n)}</b></p><p class="note" style="margin:4px 0 0">이제 도착 지점을 누르세요.</p></div>`;
+  const T = AT.terrain.find(t => t.id === atl.ter) || AT.terrain[1], line = hav(A, B), road = line * T.f;
+  return o + `<p style="margin:0 0 6px"><b>A · ${esc(A.n)}</b> → <b>B · ${esc(B.n)}</b></p>
+    <p style="margin:0 0 8px">직선 <b>${Math.round(line)}km</b> · 길로 약 <b>${Math.round(road)}km</b> <span class="note">(직선 × ${T.f})</span></p>
+    <label class="note" for="atl-ter">지형</label> <select id="atl-ter">${AT.terrain.map(t => `<option value="${t.id}"${t.id === T.id ? " selected" : ""}>${esc(t.n)}</option>`).join("")}</select>
+    <div class="tscroll"><table class="tbl ms-t"><thead><tr><th>이동 방법</th><th>하루</th><th>소요</th></tr></thead><tbody>${AT.travel.map(m => { const d = m.line ? line : road, k = m.g ? T.slow : 1, v = [m.v[0] * k, m.v[1] * k]; return `<tr><td>${m.p ? `<span class="pz">제안</span>` : ""}${esc(m.n)}${m.note ? `<br><small class="note">${esc(m.note)}</small>` : ""}</td><td>${Math.round(v[0])}~${Math.round(v[1])}km</td><td><b>${dayTxt(d, v)}</b></td></tr>`; }).join("")}</tbody></table></div>
+    <p class="note" style="margin:8px 0 0">걷기·말·표행의 하루 거리는 평지 기준에 지형 감속(×${T.slow})을 곱했습니다. 경공은 지형 감속이 없고, 초절정 이상은 직선 거리로 계산합니다. 지도를 다시 누르면 새로 잽니다.</p>
+    <button type="button" class="btn" id="atl-msclr" style="margin-top:8px">지우기</button></div>`;
+}
+const PX = lon => +((lon - 95) * 35.7).toFixed(1), PY = lat => +((42.6 - lat) * 41).toFixed(1);
+const plById = Object.fromEntries(AT.places.map(p => [p.id, p]));
+const rtById = Object.fromEntries(AT.routes.map(r => [r.id, r]));
+const KC = { mg: "#c8321e", jeong: "#3d6fa8", ma: "#6b3a8c", sa: "#8a6a3a", se: "#3f8a5a", ev: "#7a746a", hub: "#c99a1e" };
+const KN = { mg: "명검문", jeong: "정파", ma: "마교·마교 수족", sa: "사파·하오문", se: "세외", ev: "사건 장소", hub: "무림맹 후보" };
+const rtName = r => r.n || (byId[r.id] ? byId[r.id].n.replace(/ \(.*\)/, "") : r.id);
+const epTxt = l => l[0] === l[1] ? `${l[0]}화` : `${l[0]}~${l[1]}화`;
+const legsOf = r => r.legs.filter(l => atl.old || !l[4]);
+const epRange = s => { const m = String(s || "").match(/(\d+)(?:\s*~\s*(\d+))?/); return m ? [+m[1], +(m[2] || m[1])] : null; };
+const beatsFor = (a, b) => beats.filter(x => { const r = epRange(x.ep); return r && r[0] <= b && r[1] >= a; }).sort((x, y) => epRange(x.ep)[0] - epRange(y.ep)[0]);
+function star(x, y, R, r) { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; d += (i ? "L" : "M") + (x + q * Math.cos(a)).toFixed(1) + "," + (y + q * Math.sin(a)).toFixed(1); } return d + "Z"; }
+function mark(p, x, y, s = 1) {
+  const c = KC[p.k] || "#777", st = `stroke="#fff" stroke-width="1.5"${p.p ? ' stroke-dasharray="3 2"' : ""}`;
+  if (p.k === "ev") return `<rect class="mk" x="${x - 5 * s}" y="${y - 5 * s}" width="${10 * s}" height="${10 * s}" transform="rotate(45 ${x} ${y})" fill="${c}" ${st}/>`;
+  if (p.k === "hub") return `<path class="mk" d="${star(x, y, 10 * s, 4.5 * s)}" fill="${c}" ${st}/>`;
+  if (p.k === "ma") return `<rect class="mk" x="${x - 7 * s}" y="${y - 7 * s}" width="${14 * s}" height="${14 * s}" rx="2" fill="${c}" ${st}/>`;
+  return `<circle class="mk" cx="${x}" cy="${y}" r="${(p.k === "mg" ? 8 : 6.5) * s}" fill="${c}" ${st}/>`;
+}
+function atlasSVG() {
+  const P = pts => pts.map(([lo, la]) => `${PX(lo)},${PY(la)}`).join(" ");
+  const sea = [...AT.coast, [106.5, 20.4], [124, 20.4], [124, 40]];
+  const R = rtById[atl.sel], legs = R ? legsOf(R) : [], onRoute = new Set(legs.map(l => l[2]));
+  let vb = [0, 0, 1000, 880];
+  if (R && atl.zoom && legs.length) {
+    const xs = legs.map(l => PX(plById[l[2]].lon)), ys = legs.map(l => PY(plById[l[2]].lat));
+    let x0 = Math.min(...xs) - 90, x1 = Math.max(...xs) + 150, y0 = Math.min(...ys) - 60, y1 = Math.max(...ys) + 60;
+    let w = Math.max(x1 - x0, 360), h = Math.max(y1 - y0, 320);
+    if (w / h > 1000 / 880) h = w * .88; else w = h / .88;
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; w = Math.min(w, 1000); h = Math.min(h, 880);
+    vb = [Math.min(Math.max(cx - w / 2, 0), 1000 - w), Math.min(Math.max(cy - h / 2, 0), 880 - h), w, h].map(v => +v.toFixed(1));
+  }
+  const s = vb[2] / 1000;
+  let o = `<svg viewBox="${vb.join(" ")}" style="--s:${s.toFixed(3)}" role="img" aria-label="무림지도"><defs><marker id="atl-ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--seal)"/></marker></defs>`;
+  o += `<rect class="land" x="-50" y="-50" width="1100" height="980"/><polygon class="sea" points="${P(sea)}"/><polyline class="coast" points="${P(AT.coast)}"/>`;
+  o += AT.regions.map(([n, lo, la]) => `<text class="reg" x="${PX(lo)}" y="${PY(la)}" text-anchor="middle">${esc(n)}</text>`).join("");
+  o += AT.rivers.map(r => `<polyline class="riv" points="${P(r.pts)}"/><text class="rivn" x="${PX(r.at[0])}" y="${PY(r.at[1])}">${esc(r.n)}</text>`).join("");
+  o += AT.mountains.map(([n, lo, la]) => `<text class="mtn" x="${PX(lo)}" y="${PY(la)}" text-anchor="middle">▲ ${esc(n)}</text>`).join("");
+  o += `<text class="rivn" x="${PX(121.6)}" y="${PY(25.2)}" style="font-size:${18 * s}px;letter-spacing:.4em">동 해</text>`;
+  o += AT.edges.map(e => { const x = Math.min(Math.max(PX(e.lon), 8), 990), y = Math.max(PY(e.lat), 16), a = x < 60 ? "start" : "middle"; return `<text class="edge" x="${x}" y="${y}" text-anchor="${a}">${e.dir} ${esc(e.n)}</text><text class="edge" x="${x}" y="${y + 16}" text-anchor="${a}" style="font-size:11px">${esc(e.sub)} (지도 밖)</text>`; }).join("");
+  // 경로 선
+  if (R) for (let i = 1; i < legs.length; i++) {
+    const a = plById[legs[i - 1][2]], b = plById[legs[i][2]]; if (!a || !b || a === b) continue;
+    const x1 = PX(a.lon), y1 = PY(a.lat), x2 = PX(b.lon), y2 = PY(b.lat), dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+    const cx = (x1 + x2) / 2 - dy * .18, cy = (y1 + y2) / 2 + dx * .18, k = Math.min(12 * s, L / 3), ex = x2 - (x2 - cx) / Math.hypot(x2 - cx, y2 - cy) * k, ey = y2 - (y2 - cy) / Math.hypot(x2 - cx, y2 - cy) * k;
+    o += `<path class="rt${legs[i][4] ? " old" : ""}" d="M${x1},${y1}Q${cx.toFixed(1)},${cy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}" marker-end="url(#atl-ar)"/>`;
+  }
+  // 장소
+  for (const p of AT.places) {
+    const x = PX(p.lon), y = PY(p.lat), la = p.la || "r";
+    const [tx, ty, an] = la === "l" ? [x - 11 * s, y + 4 * s, "end"] : la === "t" ? [x, y - 12 * s, "middle"] : la === "b" ? [x, y + 20 * s, "middle"] : [x + 11 * s, y + 4 * s, "start"];
+    const cls = "pl" + (R && !onRoute.has(p.id) ? " dim" : "") + (atl.place === p.id ? " on" : "");
+    o += `<g class="${cls}" data-pl="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)} — ${esc(p.sub || "")}"><circle cx="${x}" cy="${y}" r="${14 * s}" fill="transparent"/>${mark(p, x, y, s)}<text x="${tx}" y="${ty}" text-anchor="${an}">${esc(p.n)}${p.p ? `<tspan class="pz" dx="${3 * s}" style="font-size:${10 * s}px;fill:var(--seal)">제안</tspan>` : ""}</text></g>`;
+  }
+  // 경로 번호
+  if (R) {
+    const at = {}; legs.forEach((l, i) => (at[l[2]] = at[l[2]] || []).push(i));
+    for (const [pid, idx] of Object.entries(at)) {
+      const p = plById[pid]; if (!p) continue;
+      const t = idx.map(i => i + 1).join("·"), w = Math.max(18, t.length * 7 + 8) * s, x = PX(p.lon), y = PY(p.lat) - 22 * s;
+      o += `<g class="badge${idx.includes(atl.stop) ? " hi" : ""}" data-stop="${idx[0]}" style="cursor:pointer"><rect x="${x - w / 2}" y="${y - 9 * s}" width="${w}" height="${18 * s}" rx="${9 * s}" style="fill:${idx.includes(atl.stop) ? "var(--ink)" : "var(--seal)"}"/><text x="${x}" y="${y + 4 * s}">${t}</text></g>`;
+    }
+  }
+  // 회차 위치
+  if (atl.ep) {
+    const at = {};
+    for (const r of AT.routes) { const l = legsOf(r).find(l => l[0] <= atl.ep && atl.ep <= l[1]); if (l) (at[l[2]] = at[l[2]] || []).push(r); }
+    for (const [pid, rs] of Object.entries(at)) {
+      const p = plById[pid]; if (!p) continue;
+      const S = 26 * s, n = Math.min(rs.length, 8), x0 = PX(p.lon) - (n * (S - 4 * s)) / 2, y = PY(p.lat) + 10 * s;
+      rs.slice(0, 8).forEach((r, i) => {
+        const x = x0 + i * (S - 4 * s), c = byId[r.id];
+        o += c ? face(c).replace("<svg ", `<svg x="${x}" y="${y}" width="${S}" height="${S}" style="border-radius:50%;overflow:hidden" `) : `<g><circle cx="${x + S / 2}" cy="${y + S / 2}" r="${S / 2}" style="fill:var(--ink)"/><text x="${x + S / 2}" y="${y + S / 2 + 5}" text-anchor="middle" style="fill:var(--bg);font:700 ${14 * s}px sans-serif">${esc(r.icon || "•")}</text></g>`;
+      });
+      if (rs.length > 8) o += `<text x="${x0 + 8 * (S - 4 * s) + 4 * s}" y="${y + 18 * s}" style="font:700 ${12 * s}px sans-serif;fill:var(--ink)">+${rs.length - 8}</text>`;
+    }
+  }
+  if (atl.measure && atl.pts.length) {
+    const [A, B] = atl.pts;
+    if (B) { const ax = PX(A.lon), ay = PY(A.lat), bx = PX(B.lon), by = PY(B.lat); o += `<line class="msl" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/><text class="msd" x="${((ax + bx) / 2).toFixed(1)}" y="${((ay + by) / 2 - 8 * s).toFixed(1)}">직선 ${Math.round(hav(A, B))}km</text>`; }
+    atl.pts.forEach((p, i) => { const x = PX(p.lon), y = PY(p.lat); o += `<g class="msp"><circle cx="${x}" cy="${y}" r="${9 * s}"/><text x="${x}" y="${y + 4 * s}">${"AB"[i]}</text></g>`; });
+  }
+  return o + "</svg>";
+}
+function rtChip(r) {
+  const c = byId[r.id];
+  return `<button type="button" class="pick" data-rt="${r.id}" aria-pressed="${atl.sel === r.id}">${c ? face(c) : `<span class="ico" aria-hidden="true">${esc(r.icon || "•")}</span>`}${esc(rtName(r))}</button>`;
+}
+function atlasSide() {
+  let o = (atl.measure ? measureBox() : "") + `<div class="box"><h3>인물·물건 경로</h3><div class="rts">${AT.routes.map(rtChip).join("")}</div></div>`;
+  const R = rtById[atl.sel];
+  if (R) {
+    const legs = legsOf(R);
+    o += `<div class="box"><h3>${esc(rtName(R))}의 이동 경로 <span class="note">${legs.length}곳</span></h3><ol>${legs.map((l, i) => {
+      const p = plById[l[2]] || {}, sc = i === atl.stop ? beatsFor(l[0], l[1]) : [];
+      return `<li><button type="button" class="stop${l[4] ? " old" : ""}" data-stop="${i}" aria-pressed="${i === atl.stop}"><span class="no">${i + 1}</span><b>${epTxt(l)} · ${esc(p.n || l[2])}${p.p ? ` <span class="pz">제안</span>` : ""}${l[4] ? ` <span class="pz" style="color:var(--mute);border-color:var(--mute)">옛 구상</span>` : ""}</b><small>${esc(l[3])}</small></button>${i === atl.stop ? `<div class="rts" style="margin:6px 0 2px 34px">${sc.length ? sc.map(b => `<button type="button" class="btn" style="min-height:36px" data-b="${esc(b.id)}">장면 열기 · ${esc(b.ep)}</button>`).join("") : `<span class="note">연결된 장면 카드가 없습니다.</span>`}</div>` : ""}</li>`;
+    }).join("")}</ol></div>`;
+  }
+  const P = plById[atl.place];
+  if (P) {
+    const who = [];
+    for (const r of AT.routes) for (const l of legsOf(r)) if (l[2] === P.id) who.push([r, l]);
+    who.sort((a, b) => a[1][0] - b[1][0]);
+    o += `<div class="box"><h3>${P.p ? `<span class="pz">제안</span>` : ""}${esc(P.n)} <span class="note">${esc(P.sub || "")}</span></h3><p style="margin:0 0 8px">${esc(P.note || "")}</p>${who.length ? `<p class="note" style="margin:0 0 4px">이곳을 지나간 인물·물건</p><ol>${who.map(([r, l]) => `<li style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${rtChip(r)}<span class="note">${epTxt(l)} — ${esc(l[3])}</span></li>`).join("")}</ol>` : ""}</div>`;
+  }
+  if (atl.ep) {
+    const rows = AT.routes.map(r => [r, legsOf(r).find(l => l[0] <= atl.ep && atl.ep <= l[1])]).filter(x => x[1]);
+    o += `<div class="box"><h3>${atl.ep}화에 누가 어디에</h3>${rows.length ? `<ol>${rows.map(([r, l]) => `<li style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${rtChip(r)}<span class="note">${esc((plById[l[2]] || {}).n || "")} — ${esc(l[3])}</span></li>`).join("")}</ol>` : `<p class="note" style="margin:0">이 회차에 기록된 이동이 없습니다.</p>`}</div>`;
+  }
+  o += `<div class="box"><h3>범례</h3><div class="legend">${Object.entries(KN).map(([k, n]) => `<span><svg viewBox="-12 -12 24 24">${mark({ k }, 0, 0, .9)}</svg>${n}</span>`).join("")}<span><svg viewBox="-12 -12 24 24">${mark({ k: "jeong", p: 1 }, 0, 0, .9)}</svg>점선 = 제안 위치</span></div>
+    <p class="note" style="margin:10px 0 4px">지도에 점 하나로 찍지 않은 전국 조직</p><p style="margin:0;font-size:14px">${AT.nationwide.map(esc).join(" · ")}</p>
+    <p class="note" style="margin:10px 0 0">강·해안선은 실제 지리를 단순화한 것이고, 문파 배치는 작품 설정입니다.</p></div>`;
   return o;
 }
-
-/* ── 이름 */
-async function resolveNames() {
-  if (!user || !user.profiles) return;
-  const ids = [...new Set(notes.map(n => n.by).filter(Boolean))];
-  if (!ids.length) return;
-  try { const ps = await user.profiles(ids); for (const id of ids) names[id] = (ps[id] && ps[id].name) || ""; } catch (e) {}
+function renderAtlas() {
+  if (!$("#atl-map")) return;
+  $("#atl-map").innerHTML = atlasSVG(); $("#atl-map").classList.toggle("measuring", atl.measure); $("#atl-ms").setAttribute("aria-pressed", atl.measure);
+  $("#atl-side").innerHTML = atlasSide();
+  const r = $("#atl-ep"); r.max = atl.old ? 100 : 36; r.value = atl.ep; $("#atl-epv").textContent = atl.ep ? atl.ep + "화" : "끔";
 }
-const who = id => id && id === me ? "나" : names[id] || "함께 보는 사람";
-const when = t => { if (!t) return ""; const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
-const notesOf = k => notes.filter(n => n.sec === k).sort((a, b) => (a.at || 0) - (b.at || 0));
-const openCount = k => notes.filter(n => n.sec === k && !n.st).length;
-
-/* ── 화면 */
-function tocHTML() {
-  let o = "", lastPart = null;
-  for (const s of SECS) {
-    if (s.lv === 3 && s.part !== lastPart) { o += `<div class="pt">${esc(PART[s.part] || "")}</div>`; }
-    if (s.lv <= 2) o += `<div class="pt"></div>`;
-    lastPart = s.part;
-    const n = notesOf(s.key).length, op = openCount(s.key);
-    o += `<a href="#s/${encodeURIComponent(s.key)}" class="l${s.lv}"${view.key === s.key ? ' aria-current="page"' : ""}><span>${esc(s.t)}${s.pz ? '<span class="pz">제안</span>' : ""}</span>${n ? `<span class="n" title="의견 ${n}개 (새 의견 ${op}개)">${n}</span>` : ""}</a>`;
+$("#v-atlas").addEventListener("click", e => {
+  if (e.target.id === "atl-msclr") { atl.pts = []; renderAtlas(); return; }
+  if (e.target.closest("#atl-ms")) { atl.measure = !atl.measure; atl.pts = []; renderAtlas(); return; }
+  const svg = atl.measure && e.target.closest("#atl-map svg");
+  if (svg) {
+    const pl = e.target.closest("[data-pl]"); let pt;
+    if (pl) { const p = plById[pl.dataset.pl]; pt = { lon: p.lon, lat: p.lat, n: p.n }; }
+    else { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()), lon = q.x / 35.7 + 95, lat = 42.6 - q.y / 41; pt = { lon, lat, n: nearReg(lon, lat) + " 부근" }; }
+    atl.pts = atl.pts.length >= 2 ? [pt] : [...atl.pts, pt]; renderAtlas(); return;
   }
-  return o;
-}
-function noteHTML(n, showSec) {
-  const mine = n.by && n.by === me, s = BY[n.sec];
-  return `<div class="nt" data-id="${esc(n.id)}"><div class="hd"><span class="st ${esc(n.st || "새")}">${esc(n.st || "새 의견")}</span><span class="k">${esc(n.kind || "의견")}</span><b>${esc(who(n.by))}</b><span>${when(n.at)}</span>${showSec ? `<a href="#s/${encodeURIComponent(n.sec)}">${esc(s ? s.t : n.sec + " (지금은 없는 장)")}</a>` : ""}</div>
-    ${n.quote ? `<blockquote style="margin:6px 0 0;padding:2px 10px;border-left:3px solid var(--line);color:var(--mute);font-size:14px">${esc(n.quote)}</blockquote>` : ""}
-    <div class="tx">${esc(n.text)}</div>
-    ${n.re ? `<div class="re"><b>작가 답</b> ${esc(n.re)}</div>` : ""}
-    ${owner || mine ? `<div class="acts">${owner ? STS.map(t => `<button type="button" class="btn sm" data-st="${t}" aria-pressed="${n.st === t}">${t}</button>`).join("") + `<button type="button" class="btn sm" data-re>답 달기</button>` : ""}${owner || mine ? `<button type="button" class="btn sm" data-del>지우기</button>` : ""}</div>` : ""}</div>`;
-}
-function formHTML() {
-  if (!db) return `<p class="msg">${esc(connected)}</p>`;
-  if (canWrite === false) return `<p class="msg">이 링크로는 읽기만 할 수 있습니다. 의견을 남기려면 작가에게 '참여(편집 가능)' 권한으로 공유해 달라고 요청하세요.</p>`;
-  return `<form class="form" id="nf"><div class="row"><label for="nk" class="msg">종류</label><select id="nk">${KINDS.map(k => `<option>${k}</option>`).join("")}</select><input id="nq" placeholder="(선택) 어느 문장에 대한 의견인지 짧게 인용" style="flex:1 1 240px;width:auto"></div>
-    <textarea id="nt" required placeholder="보완할 점, 궁금한 점, 앞뒤가 안 맞는 곳을 적어 주세요. 작가가 확인하고 채택·보류를 표시합니다."></textarea>
-    <div class="row"><button class="btn pri" type="submit">의견 남기기</button><span class="msg" id="nmsg"></span></div></form>`;
-}
-function readHTML() {
-  const s = BY[view.key] || SECS[0], i = SECS.indexOf(s), pv = SECS[i - 1], nx = SECS[i + 1], ns = notesOf(s.key);
-  return `<div class="lay"><aside class="toc" aria-label="목차">${tocHTML()}</aside><div>
-    <select class="tocsel" id="tocsel" aria-label="장 고르기">${SECS.map(x => `<option value="${esc(x.key)}"${x.key === s.key ? " selected" : ""}>${x.lv === 3 ? "　" : ""}${esc(x.t)}${notesOf(x.key).length ? ` (의견 ${notesOf(x.key).length})` : ""}</option>`).join("")}</select>
-    <article><div class="crumb">${esc(s.lv === 3 ? PART[s.part] || "" : "설정집")} · 기준일 ${esc(D.built)}</div><h2>${esc(s.t)}${s.pz ? '<span class="pz">제안</span>' : ""}</h2>
-    <div class="md" id="md">${md(s.md)}</div>
-    <section class="notes onclaude" aria-labelledby="nh"><h3 id="nh">의견 ${ns.length}개</h3><p class="msg" style="margin:0">이 장에 대한 보완 제안·질문·오류를 남겨 주세요. 본문은 작가가 정리해 고칩니다.</p>
-      <div id="nlist">${ns.map(n => noteHTML(n)).join("")}</div>${formHTML()}</section>
-    <div class="pager">${pv ? `<a href="#s/${encodeURIComponent(pv.key)}"><small>← 이전</small>${esc(pv.t)}</a>` : "<span></span>"}${nx ? `<a class="nx" href="#s/${encodeURIComponent(nx.key)}"><small>다음 →</small>${esc(nx.t)}</a>` : "<span></span>"}</div>
-    </article><p class="status onclaude" id="st">${esc(connected)}</p></div></div>`;
-}
-function searchHTML() {
-  const q = view.q.trim().toLowerCase(); const hits = [];
-  for (const s of SECS) {
-    const txt = (s.t + "\n" + s.md).replace(/\*\*|~~|`/g, ""), low = txt.toLowerCase(); let k = low.indexOf(q), c = 0, snip = [];
-    while (k >= 0 && c < 50) { if (snip.length < 3) snip.push(txt.slice(Math.max(0, k - 40), k + q.length + 60).replace(/\s+/g, " ")); c++; k = low.indexOf(q, k + q.length); }
-    if (c) hits.push([s, c, snip]);
-  }
-  const hl = t => esc(t).replace(new RegExp(view.q.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), m => `<mark>${m}</mark>`);
-  return `<h2 style="font:400 26px 'Song Myung',serif;margin:0 0 6px">‘${esc(view.q)}’ 검색 결과 ${hits.reduce((a, h) => a + h[1], 0)}곳</h2><div class="res">${hits.map(([s, c, sn]) => `<a href="#s/${encodeURIComponent(s.key)}"><b>${esc(s.t)}</b> <span class="msg">${c}곳</span>${sn.map(x => `<small>…${hl(x)}…</small>`).join("")}</a>`).join("") || `<p class="msg">찾는 말이 없습니다.</p>`}</div>`;
-}
-function notesHTML() {
-  const f = view.nf, list = notes.filter(n => f === "all" ? true : f === "new" ? !n.st : n.st === f).sort((a, b) => (b.at || 0) - (a.at || 0));
-  const cnt = k => k === "all" ? notes.length : k === "new" ? notes.filter(n => !n.st).length : notes.filter(n => n.st === k).length;
-  return `<div style="max-width:900px"><h2 style="font:400 28px 'Song Myung',serif;margin:0 0 6px">의견 모아보기</h2>
-    <p class="msg">함께 보는 사람들이 남긴 의견을 한곳에서 봅니다. 장 이름을 누르면 그 장으로 갑니다. 채택된 의견은 작가가 설정집 본문에 옮겨 적은 뒤 이 앱에 다시 반영됩니다.</p>
-    <div class="bar">${[["all", "전체"], ["new", "새 의견"], ["채택", "채택"], ["보류", "보류"], ["반려", "반려"]].map(([k, t]) => `<button type="button" class="btn sm" data-nf="${k}" aria-pressed="${f === k}">${t} ${cnt(k)}</button>`).join("")}</div>
-    <div class="list">${list.map(n => noteHTML(n, true)).join("") || `<p class="msg">${db ? "아직 의견이 없습니다." : esc(connected)}</p>`}</div><p class="status" id="st">${esc(connected)}</p></div>`;
-}
-function helpHTML() {
-  return `<div class="help"><h2 style="font:400 28px 'Song Myung',serif;margin:0 0 6px">사용법</h2><ol>
-    <li><b>읽기</b> — 왼쪽 목차(휴대폰은 위쪽 목록)에서 장을 고릅니다. 위쪽 검색창에 인물·무공·지명을 넣으면 나오는 곳을 모두 찾아 줍니다.</li>
-    <li><b>표시</b> — <span class="pz">제안</span>은 아직 작가가 확정하지 않은 아이디어입니다. ‘0. 확정 결정 기록’이 가장 우선하는 기준입니다.</li>
-    <li class="onclaude"><b>의견 남기기</b> — 각 장 아래에서 종류(보완 제안·질문·오류·모순·아이디어)를 고르고 적습니다. 특정 문장에 대한 의견이면 짧게 인용해 주세요.</li>
-    <li class="onclaude"><b>처리</b> — 작가가 의견마다 <span class="st 채택">채택</span> <span class="st 보류">보류</span> <span class="st 반려">반려</span>를 표시하고 답을 답니다. 채택된 내용은 설정집 본문에 반영됩니다.</li>
-    <li class="onclaude"><b>내 의견</b> — 내가 쓴 의견은 내가 지울 수 있습니다. 이름은 각자의 claude.ai 계정 이름으로 보입니다.</li>
-  </ol><p class="msg">이 앱의 본문은 작가의 설정집 파일에서 만들어집니다(기준일 ${esc(D.built)}).<span class="onclaude"> 본문을 직접 고치는 대신 의견으로 남겨 주시면, 작가 원안과 다른 사람의 제안이 섞이지 않게 정리됩니다.</span></p></div>`;
-}
-function render() {
-  for (const k of ["read", "notes", "help"]) $("#tab-" + k).toggleAttribute("aria-current", view.tab === k && !view.q);
-  const m = $("#main");
-  m.innerHTML = view.q.trim() ? searchHTML() : view.tab === "notes" ? notesHTML() : view.tab === "help" ? helpHTML() : readHTML();
-  if (view.tab === "read" && !view.q.trim() && view.hl) highlight($("#md"), view.hl);
-}
-function highlight(root, q) {
-  if (!root || !q) return; const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), ns = [];
-  while (w.nextNode()) if (re.test(w.currentNode.nodeValue)) ns.push(w.currentNode);
-  let first = null;
-  for (const n of ns) { const f = document.createDocumentFragment(); let last = 0; n.nodeValue.replace(re, (m, i) => { f.append(n.nodeValue.slice(last, i)); const mk = document.createElement("mark"); mk.textContent = m; f.append(mk); first = first || mk; last = i + m.length; }); f.append(n.nodeValue.slice(last)); n.replaceWith(f); }
-  if (first) first.scrollIntoView({ block: "center" });
-}
-function setStatus(t) { connected = t; const el = $("#st"); if (el) el.textContent = t; }
+  const t = e.target.closest("[data-rt],[data-pl],[data-stop]"); if (!t) return;
+  if (t.dataset.rt) { atl.sel = atl.sel === t.dataset.rt ? "" : t.dataset.rt; atl.stop = -1; if (atl.sel) atl.place = ""; }
+  else if (t.dataset.pl) atl.place = atl.place === t.dataset.pl ? "" : t.dataset.pl;
+  else { const i = +t.dataset.stop, R = rtById[atl.sel]; if (!R) return; atl.stop = atl.stop === i ? -1 : i; atl.place = atl.stop < 0 ? "" : legsOf(R)[i][2]; }
+  renderAtlas();
+});
+$("#v-atlas").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".pl")) { e.preventDefault(); e.target.closest(".pl").dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
+$("#v-atlas").addEventListener("change", e => { if (e.target.id === "atl-ter") { atl.ter = e.target.value; renderAtlas(); } });
+$("#atl-zoom").onchange = e => { atl.zoom = e.target.checked; renderAtlas(); };
+$("#atl-ep").oninput = e => { atl.ep = +e.target.value; renderAtlas(); };
+$("#atl-old").onchange = e => { atl.old = e.target.checked; if (!atl.old && atl.ep > 36) atl.ep = 36; atl.stop = -1; renderAtlas(); };
+function goAtlas(o) { Object.assign(atl, { stop: -1, place: "" }, o); if (dlg.open) dlg.close(); renderAtlas(); location.hash = "#atlas"; }
 
-/* ── 이동 */
+/* ── 이벤트 */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-b],[data-add],[data-c],.beat .av span,[data-copy],[data-gort],[data-goatl]");
+  if (!t) return;
+  if (t.dataset.gort) { goAtlas({ sel: t.dataset.gort, ep: 0 }); return; }
+  if (t.dataset.goatl) { goAtlas({ ep: +t.dataset.goatl, sel: "" }); return; }
+  if (t.dataset.copy) { const txt = $("#cp-" + t.dataset.copy).textContent; navigator.clipboard.writeText(txt).then(() => { t.textContent = "복사됨"; }, () => { t.textContent = "직접 선택해 복사하세요"; }); return; }
+  if (t.dataset.add) { if (db && canWrite) editBeat(null, t.dataset.add); return; }
+  if (t.dataset.c) { showChar(t.dataset.c); return; }
+  if (t.dataset.b) showBeat(t.dataset.b);
+});
+$("#who").onchange = e => { filter = e.target.value; renderMap(); };
+$("#copyall").onclick = e => {
+  const txt = C.map(c => `■ ${c.n}${c.al ? " (" + c.al + ")" : ""}\n${prompt(c)}\nNegative: ${negp()}`).join("\n\n");
+  navigator.clipboard.writeText(txt).then(() => { e.target.textContent = "복사됨"; }, () => { e.target.textContent = "복사가 막혔습니다"; });
+};
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith("s/")) { view.tab = "read"; const k = h.slice(2); if (BY[k]) { if (view.key !== k) { view.key = k; } } }
-  else if (h === "notes") view.tab = "notes";
-  else if (h === "help") view.tab = "help";
-  else view.tab = "read";
-  render(); if (!view.hl) window.scrollTo(0, 0);
+  const v = location.hash === "#cast" ? "cast" : location.hash === "#atlas" ? "atlas" : location.hash.startsWith("#lore") ? "lore" : "story";
+  for (const k of ["story", "cast", "lore", "atlas"]) { $("#v-" + k).hidden = v !== k; $("#tab-" + k).toggleAttribute("aria-current", v === k); }
+  if (v === "story") requestAnimationFrame(wire);
 }
-addEventListener("hashchange", () => { if (view.q) { view.hl = view.q.trim(); view.q = ""; $("#q").value = ""; } else view.hl = ""; route(); view.hl = ""; });
-let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { view.q = e.target.value; render(); }, 180); });
+addEventListener("hashchange", route);
 
-document.addEventListener("change", e => { if (e.target.id === "tocsel") location.hash = "#s/" + encodeURIComponent(e.target.value); });
-document.addEventListener("click", async e => {
-  const b = e.target.closest("[data-nf],[data-st],[data-del],[data-re]"); if (!b) return;
-  if (b.dataset.nf) { view.nf = b.dataset.nf; render(); return; }
-  const id = b.closest(".nt").dataset.id, n = notes.find(x => x.id === id); if (!n || !db) return;
-  b.disabled = true;
-  try {
-    if (b.dataset.st) await db.doc("notes/" + id).update({ st: n.st === b.dataset.st ? "" : b.dataset.st });
-    else if (b.hasAttribute("data-del")) { if (confirm("이 의견을 지울까요? 지운 의견은 되돌릴 수 없습니다.")) await db.doc("notes/" + id).delete(); }
-    else if (b.hasAttribute("data-re")) { const r = prompt("작가 답을 적어 주세요 (비우면 답을 지웁니다)", n.re || ""); if (r !== null) await db.doc("notes/" + id).update({ re: r.trim() }); }
-  } catch (err) { alert("저장하지 못했습니다: " + (err && err.code || err)); }
-  b.disabled = false;
-});
-document.addEventListener("submit", async e => {
-  if (e.target.id !== "nf") return; e.preventDefault();
-  const text = $("#nt").value.trim(); if (!text || !db) return;
-  const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; $("#nmsg").textContent = "저장하는 중…";
-  const doc = { sec: view.key, kind: $("#nk").value, text: text.slice(0, 4000), quote: $("#nq").value.trim().slice(0, 300), by: me, at: Date.now(), st: "", re: "" };
-  try { await db.collection("notes").add(doc); $("#nt").value = ""; $("#nq").value = ""; $("#nmsg").textContent = "남겼습니다."; }
-  catch (err) { const c = err && err.code; if (c === "permission_denied" || c === "invalid_argument") { canWrite = false; render(); } else $("#nmsg").textContent = "저장하지 못했습니다: " + (c || err); }
-  btn.disabled = false;
-});
-
-/* ── 시작 */
-route();
+/* ── 저장소 연결 */
+renderCast(); renderLore(); renderMap(); renderAtlas(); route();
+window.__setBeats = arr => { beats = arr; renderMap(); renderAtlas(); }; // 로컬 미리보기용
 (async () => {
-  if (!ONCLAUDE) return;
-  const timer = setTimeout(() => setStatus("서버 응답이 늦습니다. 의견이 아직 보이지 않을 수 있습니다."), 10000);
-  [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
-  if (user) { try { me = (await user.id()) || ""; owner = !!(await user.isOwner()); const c = await user.can("data.write"); canWrite = c === null ? null : !!c; } catch (e) {} }
-  if (!db) { clearTimeout(timer); setStatus("저장소에 연결하지 못해 의견을 불러오지 못했습니다. claude.ai에 로그인한 상태로 열어 주세요."); render(); return; }
-  db.collection("notes").onSnapshot(async snap => {
-    notes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (!snap.metadata.fromCache) { clearTimeout(timer); setStatus(`의견 ${notes.length}개 · ${owner ? "작가(소유자)로 보는 중" : canWrite === false ? "읽기 전용" : "의견을 남길 수 있습니다"}`); }
-    await resolveNames();
-    const ta = $("#nt"), keep = ta ? [ta.value, $("#nq").value, $("#nk").value, document.activeElement && document.activeElement.id] : null;
-    const y = scrollY; render(); scrollTo(0, y);
-    if (keep && $("#nt")) { $("#nt").value = keep[0]; $("#nq").value = keep[1]; $("#nk").value = keep[2]; if (keep[3] && $("#" + keep[3])) $("#" + keep[3]).focus(); }
-  }, err => { clearTimeout(timer); setStatus("의견을 불러오지 못했습니다 (" + (err && err.code) + ")"); });
+  db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+  if (!db && Array.isArray(window.BEATS)) { // 공개 웹 배포본: 정적 사본을 읽기 전용으로
+    beats = window.BEATS; document.documentElement.classList.add("web");
+    status(`장면 ${beats.length}개 · 읽기 전용 공개본`); renderMap(); renderAtlas(); return;
+  }
+  if (!db) { status("저장소에 연결되지 않아 장면을 불러오지 못했습니다. claude.ai에 로그인한 상태로 열어 주세요."); renderMap(); return; }
+  status("장면을 불러오는 중…");
+  const timer = setTimeout(() => status("저장소 응답이 늦습니다. 보이는 내용이 최신이 아닐 수 있습니다."), 10000);
+  db.collection("beats").onSnapshot(snap => {
+    beats = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!snap.metadata.fromCache) { clearTimeout(timer); status(`장면 ${beats.length}개 · 고치면 바로 저장됩니다`); }
+    renderMap(); renderAtlas();
+  }, err => { clearTimeout(timer); status("장면을 불러오지 못했습니다 (" + (err && err.code) + ")"); });
 })();
 }
 </script>
