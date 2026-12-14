@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보이지 않는 손 설정집</title>
+<meta name="claude:search" content="무협 웹소설 《게으른 소가주, 보이지 않는 손》의 통합 설정집 앱. 확정 결정 기록, 시놉시스, 세계관 규칙(무공 경지·능력·시간·지도·문파), 200년 전 역사와 4대 신물, 인물 사전, 관계도를 장별로 읽고 검색하며, 함께 보는 사람들이 장마다 보완 의견·질문·오류를 남기고 작가가 채택·보류를 표시한다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe6,#141413);--ink:light-dark(#1d1c1a,#ece7dd);--mute:light-dark(#6c675e,#a29c90);
+--card:light-dark(#fffdf8,#1e1d1b);--line:light-dark(#d9d1c1,#3a3833);--seal:light-dark(#c8321e,#e4573f);
+--chip:light-dark(#ece5d6,#2a2825);--ok:light-dark(#2f7d4f,#5cb37f);--warn:light-dark(#a8701a,#e0ac4f);--no:light-dark(#8a8378,#8f897e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+a{color:var(--seal)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{max-width:1240px;margin:0 auto;padding:10px max(3vw,14px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.brand{font:400 26px/1.1 "Song Myung",serif;margin:0}
+.brand small{display:block;font:500 12px/1.4 "Noto Sans KR",sans-serif;color:var(--mute);margin-top:2px}
+nav{display:flex;gap:2px;margin-left:auto}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--seal)}
+.search{flex:1 1 220px;max-width:340px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;font-size:16px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px}
+.btn.pri{background:var(--seal);border-color:var(--seal);color:#fff}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:16px max(3vw,14px) 60px}
+.lay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}.toc{display:none}.tocsel{display:block!important}}
+.toc{position:sticky;top:88px;max-height:calc(100vh - 100px);overflow:auto;font-size:14px;padding-right:6px}
+.toc .pt{font-weight:700;margin:12px 0 2px;color:var(--ink)}
+.toc a{display:flex;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:7px;text-decoration:none;color:var(--mute);line-height:1.45}
+.toc a.l3{padding-left:16px}
+.toc a[aria-current]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 3px 0 0 var(--seal)}
+.toc .n{flex:none;font-size:11px;background:var(--seal);color:#fff;border-radius:99px;padding:0 6px;height:18px;line-height:18px;align-self:center}
+.tocsel{display:none;margin-bottom:12px}
+.status{font-size:12px;color:var(--mute)}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,32px)}
+article h2{font:400 30px/1.25 "Song Myung",serif;margin:2px 0 4px}
+.crumb{font-size:13px;color:var(--mute)}
+.md h4{font-size:17px;margin:22px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+.md p{margin:.55em 0}
+.md ul,.md ol{margin:.4em 0;padding-left:1.3em}
+.md li{margin:.2em 0}
+.md blockquote{margin:.6em 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--mute)}
+.md hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+.md code{background:var(--chip);border-radius:5px;padding:0 5px;font-size:.92em}
+.md del{color:var(--mute)}
+.tw{overflow-x:auto;margin:.7em 0}
+.md table{border-collapse:collapse;font-size:14px;min-width:100%}
+.md th,.md td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.md th{background:var(--chip);white-space:nowrap}
+.pz{display:inline-block;font-size:11px;font-weight:700;color:var(--seal);border:1px solid var(--seal);border-radius:99px;padding:0 6px;margin:0 3px;vertical-align:1px;line-height:16px}
+mark{background:light-dark(#ffe28a,#6b5a1a);color:inherit;border-radius:3px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.pager a{flex:1 1 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px}
+.pager a small{display:block;color:var(--mute)}
+.pager a.nx{text-align:right}
+/* 의견 */
+.notes{margin-top:22px;border-top:2px solid var(--ink);padding-top:14px}
+.notes h3{margin:0 0 4px;font-size:18px}
+.nt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--bg)}
+.nt .hd{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--mute)}
+.nt .hd b{color:var(--ink)}
+.nt .tx{white-space:pre-wrap;margin:6px 0 2px}
+.nt .re{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--seal);background:var(--card);border-radius:0 8px 8px 0;font-size:14px;white-space:pre-wrap}
+.nt .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.k{display:inline-block;font-size:12px;border-radius:99px;padding:0 8px;background:var(--chip);color:var(--ink)}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:0 8px;color:#fff}
+.st.채택{background:var(--ok)}.st.보류{background:var(--warn)}.st.반려{background:var(--no)}.st.새{background:var(--seal)}
+.form{display:grid;gap:8px;margin-top:12px}
+.form .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.form .row select{width:auto}
+.msg{font-size:13px;color:var(--mute)}
+.list{display:grid;gap:8px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.res a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card);margin:8px 0}
+.res small{display:block;color:var(--mute);font-size:13px}
+.help{max-width:760px}
+.web #tab-notes,.web .onclaude{display:none}
+.help li{margin:.35em 0}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <h1 class="brand">보이지 않는 손 설정집 <small id="sub">게으른 소가주, 보이지 않는 손 · 통합 설정집</small></h1>
+  <input class="search" id="q" type="search" placeholder="설정집 검색 (예: 만천화우, 당명륜)" aria-label="설정집 검색">
+  <nav aria-label="보기">
+    <a href="#read" id="tab-read">설정집</a>
+    <a href="#notes" id="tab-notes">의견 모아보기</a>
+    <a href="#help" id="tab-help">사용법</a>
+  </nav>
+</div></header>
+<main id="main"></main>
+<script src="data.js"></script>
+<script>
+"use strict";
+{
+const D = window.SETTINGS, SECS = D.secs, BY = Object.fromEntries(SECS.map(s => [s.key, s]));
+const PART = Object.fromEntries(D.parts.map(p => [p.key, p.t]));
+const KINDS = ["보완 제안", "질문", "오류·모순", "아이디어"], STS = ["채택", "보류", "반려"];
+const $ = s => document.querySelector(s);
+const ONCLAUDE = !!(window.claude && window.claude.use); // claude.ai에서 열 때만 의견 기능
+if (!ONCLAUDE) document.documentElement.classList.add("web");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let notes = [], db = null, user = null, me = "", owner = false, canWrite = null, names = {}, connected = "연결 중…";
+let view = { tab: "read", key: SECS[1] ? SECS[1].key : SECS[0].key, q: "", nf: "all" };
+
+/* ── 마크다운 */
+function inl(s) {
+  let h = esc(s);
+  h = h.replace(/`([^`]+)`/g, "<code>$1</code>");
+  h = h.replace(/\*\*\[제안\]\*\*/g, '<span class="pz">제안</span>').replace(/\[제안\]/g, '<span class="pz">제안</span>');
+  h = h.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/~~(.+?)~~/g, "<del>$1</del>");
+  h = h.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  h = h.replace(/(^|[\s(])(https:\/\/[^\s)<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  return h;
+}
+function md(src) {
+  const L = String(src || "").split("\n"); let o = "", i = 0;
+  const cells = r => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+  while (i < L.length) {
+    const l = L[i], t = l.trim();
+    if (!t) { i++; continue; }
+    if (/^#{4,}\s/.test(t)) { o += `<h4>${inl(t.replace(/^#+\s*/, ""))}</h4>`; i++; continue; }
+    if (/^-{3,}$/.test(t)) { o += "<hr>"; i++; continue; }
+    if (t.startsWith("|")) {
+      const rows = []; while (i < L.length && L[i].trim().startsWith("|")) rows.push(L[i++]);
+      const body = rows.filter(r => !cells(r).every(c => /^:?-{2,}:?$/.test(c)));
+      const hd = rows.length > 1 && cells(rows[1]).every(c => /^:?-{2,}:?$/.test(c));
+      o += `<div class="tw"><table>${body.map((r, j) => `<tr>${cells(r).map(c => hd && j === 0 ? `<th>${inl(c)}</th>` : `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+      continue;
+    }
+    if (/^>\s?/.test(t)) { const b = []; while (i < L.length && /^>\s?/.test(L[i].trim())) b.push(L[i++].trim().replace(/^>\s?/, "")); o += `<blockquote>${b.map(inl).join("<br>")}</blockquote>`; continue; }
+    if (/^([-*]|\d+\.)\s/.test(t)) {
+      // 들여쓰기 목록을 중첩으로
+      const items = []; while (i < L.length && /^\s*([-*]|\d+\.)\s/.test(L[i])) { const m = L[i].match(/^(\s*)([-*]|\d+\.)\s(.*)$/); items.push([m[1].length, /\d/.test(m[2]), m[3]]); i++; while (i < L.length && L[i].trim() && !/^\s*([-*]|\d+\.)\s/.test(L[i]) && /^\s{2,}/.test(L[i])) { items[items.length - 1][2] += " " + L[i].trim(); i++; } }
+      let html = "", stack = [];
+      for (const [ind, ol, tx] of items) {
+        while (stack.length && ind < stack[stack.length - 1][0]) html += `</li></${stack.pop()[1]}>`;
+        if (!stack.length || ind > stack[stack.length - 1][0]) { const tag = ol ? "ol" : "ul"; html += `<${tag}><li>`; stack.push([ind, tag]); }
+        else html += "</li><li>";
+        html += inl(tx);
+      }
+      while (stack.length) html += `</li></${stack.pop()[1]}>`;
+      o += html; continue;
+    }
+    const p = []; while (i < L.length && L[i].trim() && !/^(#{4,}\s|\||>|([-*]|\d+\.)\s|-{3,}$)/.test(L[i].trim())) p.push(L[i++].trim());
+    o += `<p>${p.map(inl).join("<br>")}</p>`;
+  }
+  return o;
+}
+
+/* ── 이름 */
+async function resolveNames() {
+  if (!user || !user.profiles) return;
+  const ids = [...new Set(notes.map(n => n.by).filter(Boolean))];
+  if (!ids.length) return;
+  try { const ps = await user.profiles(ids); for (const id of ids) names[id] = (ps[id] && ps[id].name) || ""; } catch (e) {}
+}
+const who = id => id && id === me ? "나" : names[id] || "함께 보는 사람";
+const when = t => { if (!t) return ""; const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const notesOf = k => notes.filter(n => n.sec === k).sort((a, b) => (a.at || 0) - (b.at || 0));
+const openCount = k => notes.filter(n => n.sec === k && !n.st).length;
+
+/* ── 화면 */
+function tocHTML() {
+  let o = "", lastPart = null;
+  for (const s of SECS) {
+    if (s.lv === 3 && s.part !== lastPart) { o += `<div class="pt">${esc(PART[s.part] || "")}</div>`; }
+    if (s.lv <= 2) o += `<div class="pt"></div>`;
+    lastPart = s.part;
+    const n = notesOf(s.key).length, op = openCount(s.key);
+    o += `<a href="#s/${encodeURIComponent(s.key)}" class="l${s.lv}"${view.key === s.key ? ' aria-current="page"' : ""}><span>${esc(s.t)}${s.pz ? '<span class="pz">제안</span>' : ""}</span>${n ? `<span class="n" title="의견 ${n}개 (새 의견 ${op}개)">${n}</span>` : ""}</a>`;
+  }
+  return o;
+}
+function noteHTML(n, showSec) {
+  const mine = n.by && n.by === me, s = BY[n.sec];
+  return `<div class="nt" data-id="${esc(n.id)}"><div class="hd"><span class="st ${esc(n.st || "새")}">${esc(n.st || "새 의견")}</span><span class="k">${esc(n.kind || "의견")}</span><b>${esc(who(n.by))}</b><span>${when(n.at)}</span>${showSec ? `<a href="#s/${encodeURIComponent(n.sec)}">${esc(s ? s.t : n.sec + " (지금은 없는 장)")}</a>` : ""}</div>
+    ${n.quote ? `<blockquote style="margin:6px 0 0;padding:2px 10px;border-left:3px solid var(--line);color:var(--mute);font-size:14px">${esc(n.quote)}</blockquote>` : ""}
+    <div class="tx">${esc(n.text)}</div>
+    ${n.re ? `<div class="re"><b>작가 답</b> ${esc(n.re)}</div>` : ""}
+    ${owner || mine ? `<div class="acts">${owner ? STS.map(t => `<button type="button" class="btn sm" data-st="${t}" aria-pressed="${n.st === t}">${t}</button>`).join("") + `<button type="button" class="btn sm" data-re>답 달기</button>` : ""}${owner || mine ? `<button type="button" class="btn sm" data-del>지우기</button>` : ""}</div>` : ""}</div>`;
+}
+function formHTML() {
+  if (!db) return `<p class="msg">${esc(connected)}</p>`;
+  if (canWrite === false) return `<p class="msg">이 링크로는 읽기만 할 수 있습니다. 의견을 남기려면 작가에게 '참여(편집 가능)' 권한으로 공유해 달라고 요청하세요.</p>`;
+  return `<form class="form" id="nf"><div class="row"><label for="nk" class="msg">종류</label><select id="nk">${KINDS.map(k => `<option>${k}</option>`).join("")}</select><input id="nq" placeholder="(선택) 어느 문장에 대한 의견인지 짧게 인용" style="flex:1 1 240px;width:auto"></div>
+    <textarea id="nt" required placeholder="보완할 점, 궁금한 점, 앞뒤가 안 맞는 곳을 적어 주세요. 작가가 확인하고 채택·보류를 표시합니다."></textarea>
+    <div class="row"><button class="btn pri" type="submit">의견 남기기</button><span class="msg" id="nmsg"></span></div></form>`;
+}
+function readHTML() {
+  const s = BY[view.key] || SECS[0], i = SECS.indexOf(s), pv = SECS[i - 1], nx = SECS[i + 1], ns = notesOf(s.key);
+  return `<div class="lay"><aside class="toc" aria-label="목차">${tocHTML()}</aside><div>
+    <select class="tocsel" id="tocsel" aria-label="장 고르기">${SECS.map(x => `<option value="${esc(x.key)}"${x.key === s.key ? " selected" : ""}>${x.lv === 3 ? "　" : ""}${esc(x.t)}${notesOf(x.key).length ? ` (의견 ${notesOf(x.key).length})` : ""}</option>`).join("")}</select>
+    <article><div class="crumb">${esc(s.lv === 3 ? PART[s.part] || "" : "설정집")} · 기준일 ${esc(D.built)}</div><h2>${esc(s.t)}${s.pz ? '<span class="pz">제안</span>' : ""}</h2>
+    <div class="md" id="md">${md(s.md)}</div>
+    <section class="notes onclaude" aria-labelledby="nh"><h3 id="nh">의견 ${ns.length}개</h3><p class="msg" style="margin:0">이 장에 대한 보완 제안·질문·오류를 남겨 주세요. 본문은 작가가 정리해 고칩니다.</p>
+      <div id="nlist">${ns.map(n => noteHTML(n)).join("")}</div>${formHTML()}</section>
+    <div class="pager">${pv ? `<a href="#s/${encodeURIComponent(pv.key)}"><small>← 이전</small>${esc(pv.t)}</a>` : "<span></span>"}${nx ? `<a class="nx" href="#s/${encodeURIComponent(nx.key)}"><small>다음 →</small>${esc(nx.t)}</a>` : "<span></span>"}</div>
+    </article><p class="status onclaude" id="st">${esc(connected)}</p></div></div>`;
+}
+function searchHTML() {
+  const q = view.q.trim().toLowerCase(); const hits = [];
+  for (const s of SECS) {
+    const txt = (s.t + "\n" + s.md).replace(/\*\*|~~|`/g, ""), low = txt.toLowerCase(); let k = low.indexOf(q), c = 0, snip = [];
+    while (k >= 0 && c < 50) { if (snip.length < 3) snip.push(txt.slice(Math.max(0, k - 40), k + q.length + 60).replace(/\s+/g, " ")); c++; k = low.indexOf(q, k + q.length); }
+    if (c) hits.push([s, c, snip]);
+  }
+  const hl = t => esc(t).replace(new RegExp(view.q.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), m => `<mark>${m}</mark>`);
+  return `<h2 style="font:400 26px 'Song Myung',serif;margin:0 0 6px">‘${esc(view.q)}’ 검색 결과 ${hits.reduce((a, h) => a + h[1], 0)}곳</h2><div class="res">${hits.map(([s, c, sn]) => `<a href="#s/${encodeURIComponent(s.key)}"><b>${esc(s.t)}</b> <span class="msg">${c}곳</span>${sn.map(x => `<small>…${hl(x)}…</small>`).join("")}</a>`).join("") || `<p class="msg">찾는 말이 없습니다.</p>`}</div>`;
+}
+function notesHTML() {
+  const f = view.nf, list = notes.filter(n => f === "all" ? true : f === "new" ? !n.st : n.st === f).sort((a, b) => (b.at || 0) - (a.at || 0));
+  const cnt = k => k === "all" ? notes.length : k === "new" ? notes.filter(n => !n.st).length : notes.filter(n => n.st === k).length;
+  return `<div style="max-width:900px"><h2 style="font:400 28px 'Song Myung',serif;margin:0 0 6px">의견 모아보기</h2>
+    <p class="msg">함께 보는 사람들이 남긴 의견을 한곳에서 봅니다. 장 이름을 누르면 그 장으로 갑니다. 채택된 의견은 작가가 설정집 본문에 옮겨 적은 뒤 이 앱에 다시 반영됩니다.</p>
+    <div class="bar">${[["all", "전체"], ["new", "새 의견"], ["채택", "채택"], ["보류", "보류"], ["반려", "반려"]].map(([k, t]) => `<button type="button" class="btn sm" data-nf="${k}" aria-pressed="${f === k}">${t} ${cnt(k)}</button>`).join("")}</div>
+    <div class="list">${list.map(n => noteHTML(n, true)).join("") || `<p class="msg">${db ? "아직 의견이 없습니다." : esc(connected)}</p>`}</div><p class="status" id="st">${esc(connected)}</p></div>`;
+}
+function helpHTML() {
+  return `<div class="help"><h2 style="font:400 28px 'Song Myung',serif;margin:0 0 6px">사용법</h2><ol>
+    <li><b>읽기</b> — 왼쪽 목차(휴대폰은 위쪽 목록)에서 장을 고릅니다. 위쪽 검색창에 인물·무공·지명을 넣으면 나오는 곳을 모두 찾아 줍니다.</li>
+    <li><b>표시</b> — <span class="pz">제안</span>은 아직 작가가 확정하지 않은 아이디어입니다. ‘0. 확정 결정 기록’이 가장 우선하는 기준입니다.</li>
+    <li class="onclaude"><b>의견 남기기</b> — 각 장 아래에서 종류(보완 제안·질문·오류·모순·아이디어)를 고르고 적습니다. 특정 문장에 대한 의견이면 짧게 인용해 주세요.</li>
+    <li class="onclaude"><b>처리</b> — 작가가 의견마다 <span class="st 채택">채택</span> <span class="st 보류">보류</span> <span class="st 반려">반려</span>를 표시하고 답을 답니다. 채택된 내용은 설정집 본문에 반영됩니다.</li>
+    <li class="onclaude"><b>내 의견</b> — 내가 쓴 의견은 내가 지울 수 있습니다. 이름은 각자의 claude.ai 계정 이름으로 보입니다.</li>
+  </ol><p class="msg">이 앱의 본문은 작가의 설정집 파일에서 만들어집니다(기준일 ${esc(D.built)}).<span class="onclaude"> 본문을 직접 고치는 대신 의견으로 남겨 주시면, 작가 원안과 다른 사람의 제안이 섞이지 않게 정리됩니다.</span></p></div>`;
+}
+function render() {
+  for (const k of ["read", "notes", "help"]) $("#tab-" + k).toggleAttribute("aria-current", view.tab === k && !view.q);
+  const m = $("#main");
+  m.innerHTML = view.q.trim() ? searchHTML() : view.tab === "notes" ? notesHTML() : view.tab === "help" ? helpHTML() : readHTML();
+  if (view.tab === "read" && !view.q.trim() && view.hl) highlight($("#md"), view.hl);
+}
+function highlight(root, q) {
+  if (!root || !q) return; const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), ns = [];
+  while (w.nextNode()) if (re.test(w.currentNode.nodeValue)) ns.push(w.currentNode);
+  let first = null;
+  for (const n of ns) { const f = document.createDocumentFragment(); let last = 0; n.nodeValue.replace(re, (m, i) => { f.append(n.nodeValue.slice(last, i)); const mk = document.createElement("mark"); mk.textContent = m; f.append(mk); first = first || mk; last = i + m.length; }); f.append(n.nodeValue.slice(last)); n.replaceWith(f); }
+  if (first) first.scrollIntoView({ block: "center" });
+}
+function setStatus(t) { connected = t; const el = $("#st"); if (el) el.textContent = t; }
+
+/* ── 이동 */
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith("s/")) { view.tab = "read"; const k = h.slice(2); if (BY[k]) { if (view.key !== k) { view.key = k; } } }
+  else if (h === "notes") view.tab = "notes";
+  else if (h === "help") view.tab = "help";
+  else view.tab = "read";
+  render(); if (!view.hl) window.scrollTo(0, 0);
+}
+addEventListener("hashchange", () => { if (view.q) { view.hl = view.q.trim(); view.q = ""; $("#q").value = ""; } else view.hl = ""; route(); view.hl = ""; });
+let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { view.q = e.target.value; render(); }, 180); });
+
+document.addEventListener("change", e => { if (e.target.id === "tocsel") location.hash = "#s/" + encodeURIComponent(e.target.value); });
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-nf],[data-st],[data-del],[data-re]"); if (!b) return;
+  if (b.dataset.nf) { view.nf = b.dataset.nf; render(); return; }
+  const id = b.closest(".nt").dataset.id, n = notes.find(x => x.id === id); if (!n || !db) return;
+  b.disabled = true;
+  try {
+    if (b.dataset.st) await db.doc("notes/" + id).update({ st: n.st === b.dataset.st ? "" : b.dataset.st });
+    else if (b.hasAttribute("data-del")) { if (confirm("이 의견을 지울까요? 지운 의견은 되돌릴 수 없습니다.")) await db.doc("notes/" + id).delete(); }
+    else if (b.hasAttribute("data-re")) { const r = prompt("작가 답을 적어 주세요 (비우면 답을 지웁니다)", n.re || ""); if (r !== null) await db.doc("notes/" + id).update({ re: r.trim() }); }
+  } catch (err) { alert("저장하지 못했습니다: " + (err && err.code || err)); }
+  b.disabled = false;
+});
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "nf") return; e.preventDefault();
+  const text = $("#nt").value.trim(); if (!text || !db) return;
+  const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; $("#nmsg").textContent = "저장하는 중…";
+  const doc = { sec: view.key, kind: $("#nk").value, text: text.slice(0, 4000), quote: $("#nq").value.trim().slice(0, 300), by: me, at: Date.now(), st: "", re: "" };
+  try { await db.collection("notes").add(doc); $("#nt").value = ""; $("#nq").value = ""; $("#nmsg").textContent = "남겼습니다."; }
+  catch (err) { const c = err && err.code; if (c === "permission_denied" || c === "invalid_argument") { canWrite = false; render(); } else $("#nmsg").textContent = "저장하지 못했습니다: " + (c || err); }
+  btn.disabled = false;
+});
+
+/* ── 시작 */
+route();
+(async () => {
+  if (!ONCLAUDE) return;
+  const timer = setTimeout(() => setStatus("서버 응답이 늦습니다. 의견이 아직 보이지 않을 수 있습니다."), 10000);
+  [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+  if (user) { try { me = (await user.id()) || ""; owner = !!(await user.isOwner()); const c = await user.can("data.write"); canWrite = c === null ? null : !!c; } catch (e) {} }
+  if (!db) { clearTimeout(timer); setStatus("저장소에 연결하지 못해 의견을 불러오지 못했습니다. claude.ai에 로그인한 상태로 열어 주세요."); render(); return; }
+  db.collection("notes").onSnapshot(async snap => {
+    notes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!snap.metadata.fromCache) { clearTimeout(timer); setStatus(`의견 ${notes.length}개 · ${owner ? "작가(소유자)로 보는 중" : canWrite === false ? "읽기 전용" : "의견을 남길 수 있습니다"}`); }
+    await resolveNames();
+    const ta = $("#nt"), keep = ta ? [ta.value, $("#nq").value, $("#nk").value, document.activeElement && document.activeElement.id] : null;
+    const y = scrollY; render(); scrollTo(0, y);
+    if (keep && $("#nt")) { $("#nt").value = keep[0]; $("#nq").value = keep[1]; $("#nk").value = keep[2]; if (keep[3] && $("#" + keep[3])) $("#" + keep[3]).focus(); }
+  }, err => { clearTimeout(timer); setStatus("의견을 불러오지 못했습니다 (" + (err && err.code) + ")"); });
+})();
+}
+</script>
+</body>
+</html>
