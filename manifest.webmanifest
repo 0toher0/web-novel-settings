@@ -2,7 +2,7 @@
   "name": "보이지 않는 손 · 스토리보드와 설정집",
   "short_name": "보이지 않는 손",
   "description": "무협 웹소설 《게으른 소가주, 보이지 않는 손》의 스토리보드·인물 도감·설정집·무림지도",
-  "id": "./",
+  "id": "/web-novel-settings/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
