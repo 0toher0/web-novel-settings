@@ -575,7 +575,7 @@ function relSVG() {
 function facHTML(f) {
   const tbd = !f.head || f.head === "미정";
   const ar = f.arts, arH = ar ? `<div class="arts"><b>무공</b>${ar.work.length ? `<div><span class="lb">작품</span><span>${ar.work.map(w => `<span class="aw">${pz(w)}${esc(w.v)}</span>`).join("")}</span></div>` : ""}${ar.genre.length ? `<div><span class="lb">장르 관례</span>${esc(ar.genre.join(" · "))}</div>` : ""}${ar.real.length ? `<div><span class="lb">현실 근거</span>${esc(ar.real.join(" · "))}</div>` : ""}</div>` : "";
-  const SD = { ma: "천마신교 계열", mx: "마교 연루 후보", fr: "우호" };
+  const SD = { ma: "천마신교 계열", mx: "마교 연루", fr: "우호" };
   return `<article class="fac${!f.traits.length && !(f.props || []).length ? " tbd" : ""}${f.tag ? " isp" : ""}${f.side ? " side-" + f.side : ""}"><h4>${f.tag ? `<span class="pz">제안</span>` : ""}${f.side === "fr" ? `<mark class="hlk">${esc(f.n)}</mark>` : esc(f.n)}${f.side ? `<span class="sd ${f.side}">${SD[f.side]}</span>` : ""}</h4>
     <div class="meta"><span>위치 · ${pzs(f.region)}</span><span>수장 · ${pzs(f.head)}</span>${f.relic ? `<span>신물 · ${esc(f.relic)}</span>` : ""}${f.part ? `<span>등장 · ${esc(f.part)}</span>` : ""}</div>
     <ul>${(f.infil || []).map(t => `<li class="inf">◆ ${esc(t)}</li>`).join("")}${f.traits.map(t => `<li>${esc(t)}</li>`).join("")}${(f.props || []).map(t => `<li><span class="pz">제안</span>${esc(t)}</li>`).join("")}</ul>
@@ -790,7 +790,7 @@ function atlasSVG() {
   o += AT.rivers.map(r => `<polyline class="riv" points="${P(r.pts)}"/><text class="rivn" x="${PX(r.at[0])}" y="${PY(r.at[1])}">${esc(r.n)}</text>`).join("");
   o += AT.mountains.map(([n, lo, la]) => `<text class="mtn" x="${PX(lo)}" y="${PY(la)}" text-anchor="middle">▲ ${esc(n)}</text>`).join("");
   o += `<text class="rivn" x="${PX(121.6)}" y="${PY(25.2)}" style="font-size:${18 * s}px;letter-spacing:.4em">동 해</text>`;
-  o += AT.edges.map(e => { const x = Math.min(Math.max(PX(e.lon), 8), 990), y = Math.max(PY(e.lat), 16), a = x < 60 ? "start" : "middle"; return `<text class="edge${e.mx ? " ma" : ""}" x="${x}" y="${y}" text-anchor="${a}">${e.dir} ${esc(e.n)}${e.mx ? " (마교 연루 후보)" : ""}</text><text class="edge" x="${x}" y="${y + 16}" text-anchor="${a}" style="font-size:11px">${esc(e.sub)} (지도 밖)</text>`; }).join("");
+  o += AT.edges.map(e => { const x = Math.min(Math.max(PX(e.lon), 8), 990), y = Math.max(PY(e.lat), 16), a = x < 60 ? "start" : "middle"; return `<text class="edge${e.mx ? " ma" : ""}" x="${x}" y="${y}" text-anchor="${a}">${e.dir} ${esc(e.n)}${e.mx ? " (마교 연루)" : ""}</text><text class="edge" x="${x}" y="${y + 16}" text-anchor="${a}" style="font-size:11px">${esc(e.sub)} (지도 밖)</text>`; }).join("");
   // 경로 선
   if (R) for (let i = 1; i < legs.length; i++) {
     const a = plById[legs[i - 1][2]], b = plById[legs[i][2]]; if (!a || !b || a === b) continue;
@@ -807,7 +807,7 @@ function atlasSVG() {
     const hl = p.fr ? `<rect class="hl" x="${(lx - 3 * s).toFixed(1)}" y="${(ty - 11 * s).toFixed(1)}" width="${(lw + 6 * s).toFixed(1)}" height="${(14 * s).toFixed(1)}" rx="${2 * s}" transform="rotate(-1.5 ${tx} ${ty})"/>` : "";
     const ring = p.mx ? `<circle class="mxr" cx="${x}" cy="${y}" r="${11 * s}"/>` : "";
     const tc = p.fr ? "fr" : p.k === "ma" ? "ma" : p.mx ? "ma mxt" : "";
-    o += `<g class="${cls}" data-pl="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)} — ${esc(p.sub || "")}${p.fr ? " (우호 문파)" : p.k === "ma" ? " (천마신교 계열)" : p.mx ? " (마교 연루 후보)" : ""}"><circle cx="${x}" cy="${y}" r="${14 * s}" fill="transparent"/>${ring}${mark(p, x, y, s)}${hl}<text${tc ? ` class="${tc}"` : ""} x="${tx}" y="${ty}" text-anchor="${an}">${esc(p.n)}${p.p ? `<tspan class="pz" dx="${3 * s}" style="font-size:${10 * s}px;fill:var(--seal)">제안</tspan>` : ""}</text></g>`;
+    o += `<g class="${cls}" data-pl="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)} — ${esc(p.sub || "")}${p.fr ? " (우호 문파)" : p.k === "ma" ? " (천마신교 계열)" : p.mx ? " (마교 연루)" : ""}"><circle cx="${x}" cy="${y}" r="${14 * s}" fill="transparent"/>${ring}${mark(p, x, y, s)}${hl}<text${tc ? ` class="${tc}"` : ""} x="${tx}" y="${ty}" text-anchor="${an}">${esc(p.n)}${p.p ? `<tspan class="pz" dx="${3 * s}" style="font-size:${10 * s}px;fill:var(--seal)">제안</tspan>` : ""}</text></g>`;
   }
   // 경로 번호
   if (R) {
@@ -864,7 +864,7 @@ function atlasSide() {
     const rows = AT.routes.map(r => [r, legsOf(r).find(l => l[0] <= atl.ep && atl.ep <= l[1])]).filter(x => x[1]);
     o += `<div class="box"><h3>${atl.ep}화에 누가 어디에</h3>${rows.length ? `<ol>${rows.map(([r, l]) => `<li style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${rtChip(r)}<span class="note">${esc((plById[l[2]] || {}).n || "")} — ${esc(l[3])}</span></li>`).join("")}</ol>` : `<p class="note" style="margin:0">이 회차에 기록된 이동이 없습니다.</p>`}</div>`;
   }
-  o += `<div class="box"><h3>범례</h3><div class="legend">${Object.entries(KN).map(([k, n]) => `<span><svg viewBox="-12 -12 24 24">${mark({ k }, 0, 0, .9)}</svg>${n}</span>`).join("")}<span><svg viewBox="-12 -12 24 24">${mark({ k: "ev", p: 1 }, 0, 0, .9)}</svg>점선 = 제안 위치</span><span><mark class="hlk">형광펜</mark> = 강진 삼형제 우호 문파</span><span><b class="mak">보라 글씨</b> = 천마신교 계열(확정)</span><span><svg viewBox="-12 -12 24 24"><circle class="mxr" r="10"/></svg><b class="mak">보라 점선 고리</b> = 마교 연루 후보(제안·일부)</span></div>
+  o += `<div class="box"><h3>범례</h3><div class="legend">${Object.entries(KN).map(([k, n]) => `<span><svg viewBox="-12 -12 24 24">${mark({ k }, 0, 0, .9)}</svg>${n}</span>`).join("")}<span><svg viewBox="-12 -12 24 24">${mark({ k: "ev", p: 1 }, 0, 0, .9)}</svg>점선 = 제안 위치</span><span><mark class="hlk">형광펜</mark> = 강진 삼형제 우호 문파</span><span><b class="mak">보라 글씨</b> = 천마신교 계열(확정)</span><span><svg viewBox="-12 -12 24 24"><circle class="mxr" r="10"/></svg><b class="mak">보라 점선 고리</b> = 마교 연루(무림맹은 수뇌부 장악 확정 79, 나머지는 일부·제안)</span></div>
     <p class="note" style="margin:10px 0 4px">지도에 점 하나로 찍지 않은 전국 조직</p><p style="margin:0;font-size:14px">${AT.nationwide.map(w => typeof w === "string" ? esc(w) : w.s === "ma" ? `<b class="mak">${esc(w.n)}</b>` : w.s === "mx" ? `<span class="mak mxt">${esc(w.n)}</span>` : w.s === "fr" ? `<mark class="hlk">${esc(w.n)}</mark>` : esc(w.n)).join(" · ")}</p>
     <p class="note" style="margin:10px 0 0">강·해안선은 실제 지리를 단순화한 것이고, 문파 배치는 작품 설정입니다.</p></div>`;
   return o;
