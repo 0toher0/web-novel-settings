@@ -13,6 +13,10 @@
 --card:light-dark(#fffdf8,#1e1d1b);--line:light-dark(#d9d1c1,#3a3833);--seal:light-dark(#c8321e,#e4573f);
 --hub:light-dark(#1d1c1a,#ece7dd);--hubink:light-dark(#f3efe6,#141413)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-pick=light]{color-scheme:light}:root[data-pick=dark]{color-scheme:dark}
+.theme{display:inline-flex;align-self:center;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--card);margin-bottom:10px}
+.theme button{min-height:38px;min-width:58px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--mute);font-size:14px;font-weight:700}
+.theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -254,6 +258,7 @@ mark.hlk{background:#ffe23d;color:#1d1c1a;padding:0 3px;border-radius:2px}
 .web .onclaude{display:none}
 .webonly{display:none!important}.web .webonly{display:inline-flex!important}
 </style>
+<script>try{const t=localStorage.getItem("sb-theme");if(t)document.documentElement.dataset.pick=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -271,7 +276,23 @@ mark.hlk{background:#ffe23d;color:#1d1c1a;padding:0 3px;border-radius:2px}
     <a href="#atlas" id="tab-atlas">무림지도</a>
     <a href="settings.html" class="webonly">설정집 전문</a>
   </nav>
+  <div class="theme" role="group" aria-label="화면 색">
+    <button type="button" data-t="light">화이트</button>
+    <button type="button" data-t="dark">블랙</button>
+  </div>
 </header>
+<script>{
+  const r = document.documentElement, bs = document.querySelectorAll(".theme button");
+  const cur = () => r.dataset.pick || (matchMedia("(prefers-color-scheme: dark)").matches && r.dataset.theme !== "light" || r.dataset.theme === "dark" ? "dark" : "light");
+  const show = () => bs.forEach(b => b.setAttribute("aria-pressed", b.dataset.t === cur()));
+  bs.forEach(b => b.addEventListener("click", () => {
+    r.dataset.pick = b.dataset.t;
+    try { localStorage.setItem("sb-theme", b.dataset.t); } catch (e) {}
+    show();
+  }));
+  new MutationObserver(show).observe(r, { attributes: true, attributeFilter: ["data-theme"] });
+  show();
+}</script>
 <main>
   <section id="v-story">
     <div class="bar">
