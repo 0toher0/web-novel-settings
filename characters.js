@@ -153,10 +153,10 @@ window.CHARS = [
 
   // ── 정파 · 무림맹
   { id: "paengjihun", n: "팽지훈", g: "jp", role: "무림맹주 · 하북 팽가", realm: "화경 초입",
-    canon: "원칙적이지만 내부 타협이 많음. 강진을 과소평가함. 소현량 정체 공개 때 가장 큰 충격",
-    prop: "화경이라 환골탈태(확정 60): 실제 80대(제안)이나 40대처럼 보임, 넓은 얼굴, 짙은 수염, 금테 두른 붉은 장포, 팽가의 큰 도",
-    en: { who: "Paeng Ji-hun, Alliance Leader of the Murim Alliance and head of the Paeng clan", age: "man in his 80s reborn by marrow-cleansing transformation, looking in his 40s", face: "broad commanding face", eyes: "heavy authoritative eyes", hair: "black topknot with gold crown", marks: "thick full beard", build: "large, imposing", outfit: "crimson robe trimmed with gold, alliance insignia", props: "massive Paeng-clan saber", aura: "dignified, compromising, proud" },
-    f: { g: "m", s: "#ddb791", sh: "square", h: "top", hc: "#1a1716", b: "thick", e: "calm", bd: "full", bc: "#1a1716", ac: "crown", r: "#8c2b25", r2: "#d4a84a", big: 1 } },
+    canon: "원칙과 명분을 매우 중시해 압도적 증거 전에는 움직이지 않음(우유부단), 내부 타협이 많음. 재림을 의심해 노개 등 신뢰하는 이들과 비밀 조사 중. 45화 당가 서찰을 받고 탄식하나 강진은 과소평가하고 해진·설영을 더 인정함(확정 75). 소현량 정체 공개 때 가장 큰 충격",
+    prop: "환골탈태로 30대 후반~40대 초반으로 보임(확정 75), 강인한 얼굴에 패도적인 팽가의 기상이 드러나는 미남형. 실제 나이 80대(제안), 짧게 다듬은 수염·금테 두른 붉은 장포·팽가의 큰 도(제안)",
+    en: { who: "Paeng Ji-hun, Alliance Leader of the Murim Alliance and head of the Paeng clan", age: "an old master reborn by marrow-cleansing transformation, looking late 30s to early 40s", face: "strong, ruggedly handsome face with a domineering air", eyes: "sharp, heavy, unyielding eyes", hair: "black topknot with gold crown", marks: "neatly trimmed short beard", build: "tall, broad-shouldered, imposing", outfit: "crimson robe trimmed with gold, alliance insignia", props: "massive Paeng-clan saber", aura: "overbearing Paeng-clan majesty, principled, cautious to the point of indecision" },
+    f: { g: "m", s: "#ddb791", sh: "square", h: "top", hc: "#1a1716", b: "thick", e: "calm", bd: "stub", bc: "#1a1716", ac: "crown", r: "#8c2b25", r2: "#d4a84a", big: 1 } },
   { id: "paengmugyeol", n: "팽무결", g: "jp", role: "팽가 소가주 · 신규 인물(제안)", realm: "초절정 초입(제안)",
     canon: "—",
     prop: "철원의 원래 목표인 ‘떠오르는 태양’. 20대 중반, 밝고 자신만만한 미남, 붉은 머리띠, 도",
